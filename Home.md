@@ -24,7 +24,7 @@ Luckily, on the **Xubuntu** distribution, we managed to compile the **GUI wallet
 
 ## Thanks
 * I would like to thank **Lee Nux** (XSN team member) for finding the 64-bit Linux distributions for Raspberry Pi 3, for his help and for his advice.
-* I would like to thank **sakaki** for his 64-bit Gentoo image for the Raspberry Pi 3, for his well-written guides, and for his precious help in configuring Gentoo.
+* I would like to thank **sakaki** for his 64-bit Gentoo image for the Raspberry Pi 3, for his well-written guides (and wiki), and for his precious help in configuring Gentoo.
 * I would like to thank **stillwinter** for his 64-bit Xubuntu installer for the Raspberry Pi 3.
 
 
