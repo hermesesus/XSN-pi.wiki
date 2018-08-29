@@ -10,7 +10,7 @@ Then I learned that although it ran on 32-bit OS, the Raspberry Pi 3 had a 64-bi
 **All we needed then was to find a 64-bit OS for our Raspberry Pi 3!**
 
 With the help of _Lee Nux_ (Stakenet team member) two Linux distributions were found:
-* **[gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit)**, a bootable 64-bit Gentoo image for the Raspberry Pi 3 B/B+, from [sakaki](https://github.com/sakaki-).
+* **[gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit)**, a bootable 64-bit Gentoo image for the Raspberry Pi 3 B/B+, from [Sakaki](https://github.com/sakaki-).
 * **[(unofficial) Xubuntu 18.04 64-bit](https://ubuntu-mate.community/t/aarch64-on-raspberry-pi-2-rev-1-2-3b-3b/16853)**, a Xubuntu installer for the Raspberry Pi 3 B/B+, proposed by [stillwinter](https://ubuntu-mate.community/u/stillwinter).
 
 On the **Gentoo** distribution, we could only compile the **headless wallet** (**xsnd** and **xsn-cli** binaries), because of [Gentoo's unstable Qt packages for arm64](https://packages.gentoo.org/packages/dev-qt/qtcore).
@@ -26,7 +26,7 @@ Luckily, on the **Xubuntu** distribution, we managed to compile the **GUI wallet
 
 ## Thanks
 * I would like to thank **Lee Nux** (XSN team member) for finding the 64-bit Linux distributions for Raspberry Pi 3, for his help and for his advice.
-* I would like to thank **sakaki** for his 64-bit Gentoo image for the Raspberry Pi 3, for his well-written guides (and wiki), and for his precious help in configuring Gentoo.
+* I would like to thank **Sakaki** for his 64-bit Gentoo image for the Raspberry Pi 3, for his well-written guides (and wiki), and for his precious help in configuring Gentoo.
 * I would like to thank **stillwinter** for his 64-bit Xubuntu installer for the Raspberry Pi 3.
 
 ## Links
