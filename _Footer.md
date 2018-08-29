@@ -1,5 +1,5 @@
-> ### If you found this guide helpful and would like to show your appreciation, please send a donation:
-> **XSN**: 7SrMH5RbLK3Tde14HP7qJq3Bc1vNwHsigT
+### If you found this guide helpful and would like to show your appreciation, please send a donation:
+**XSN**: 7SrMH5RbLK3Tde14HP7qJq3Bc1vNwHsigT
 
 ***
 
