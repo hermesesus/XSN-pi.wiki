@@ -33,11 +33,3 @@ Luckily, on the **Xubuntu** distribution, we managed to compile the **GUI wallet
 * [Stakenet XSN Github](https://github.com/X9Developers/XSN)
 * [Stakenet XSN Website](https://stakenet.io/)
 * [Stakenet XSN Discord](https://discord.gg/cyF5yCA)
-
-
-***
-
-
-> ### If you found this guide helpful and would like to show your appreciation, please send a donation:
-> **XSN**: 7SrMH5RbLK3Tde14HP7qJq3Bc1vNwHsigT
-
