@@ -17,6 +17,8 @@ On the **Gentoo** distribution, we could only compile the **headless wallet** (*
 
 Luckily, on the **Xubuntu** distribution, we managed to compile the **GUI wallet** (**xsn-qt** binary, in addition to **xsnd** and **xsn-cli** binaries).
 
+**According to your needs, choose the guide that suits you:**
+
 ## Guides
 * Running XSN headless wallet on 64-bit Gentoo for Raspberry Pi 3 B/B+
 * Running XSN GUI wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+
