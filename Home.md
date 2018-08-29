@@ -24,9 +24,11 @@ Luckily, on the **Xubuntu** distribution, we managed to compile the **GUI wallet
 * Running XSN GUI wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+
 * Be your own TPoS merchant using your Raspberry Pi 3 B/B+
 
-```If you have questions or need further assistance, you can find me on XSN Discord:
+```
+If you have questions or need further assistance, you can find me on Stakenet XSN Discord:
 Username: Hermes-Esus | XSN Soldier#0624
-Discord ID: 412977987093528579```
+Discord ID: 412977987093528579
+```
 
 ## Thanks
 * I would like to thank **Lee Nux** (XSN team member) for finding the 64-bit Linux distributions for Raspberry Pi 3, for his help and for his advice.
@@ -39,6 +41,9 @@ Discord ID: 412977987093528579```
 * [Stakenet XSN Discord](https://discord.gg/cyF5yCA)
 
 
+***
 
 
+> ### If you found this guide helpful and would like to show your appreciation, please send a donation:
+> **XSN**: 7SrMH5RbLK3Tde14HP7qJq3Bc1vNwHsigT
 
