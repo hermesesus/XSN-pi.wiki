@@ -14,9 +14,11 @@
 https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases
 ### Write image to the SD card
 You will need to use an image writing tool to install the image you have downloaded on your SD card.
-[Etcher](​https://etcher.io/​) is a graphical SD card writing tool that works on Mac OS, Linux and Windows, and is the easiest option for most users.
+
+[Etcher](​https://etcher.io/) is a graphical SD card writing tool that works on Mac OS, Linux and Windows, and is the easiest option for most users.
+
 To write your image with Etcher:
-* Download Etcher and install it.
+* Download [Etcher](​https://etcher.io/) and install it.
 * Connect an SD card reader with the SD card inside.
 * Open Etcher and select from your hard drive the ​genpi64.img.xz​ file you wish to write to the SD card.
 * Select the SD card you wish to write your image to.
