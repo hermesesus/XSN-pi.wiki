@@ -9,7 +9,7 @@ Then I learned that although it ran on 32-bit OS, the Raspberry Pi 3 had a 64-bi
 
 **All we needed then was to find a 64-bit OS for our Raspberry Pi 3!**
 
-With the help of _Lee Nux_, a Stakenet team member, two Linux distributions were found:
+With the help of _Lee Nux_ (Stakenet team member) two Linux distributions were found:
 * **[gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit)**, a bootable 64-bit Gentoo image for the Raspberry Pi 3 B/B+, from [sakaki](https://github.com/sakaki-).
 * **[(unofficial) Xubuntu 18.04 64-bit](https://ubuntu-mate.community/t/aarch64-on-raspberry-pi-2-rev-1-2-3b-3b/16853)**, a Xubuntu installer for the Raspberry Pi 3 B/B+, proposed by [stillwinter](https://ubuntu-mate.community/u/stillwinter).
 
