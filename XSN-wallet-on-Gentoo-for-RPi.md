@@ -5,16 +5,15 @@
 
 ## Prerequisites
 * A Raspberry Pi 3 Model B or B+
-* An empty​ ​microSD card (32GB strongly recommended)
+* An empty​ ​microSD card (32 GB strongly recommended)
 * A PC to decompress the 64-bit Gentoo image and write it to the microSD card
-* (Optional) An empty USB stick to use as a Swap device
+* (Optional) An empty USB stick (≥ 4 GB) to use as a Swap device
 
 ## Downloading and Writing the 64-bit Gentoo Image
 ### Download the latest image (genpi64.img.xz)
 https://github.com/sakaki-/gentoo-on-rpi3-64bit/releases
 ### Write image to the SD card
-You will need to use an image writing tool to install the image you have downloaded on your SD card.
-
+You will need to use an image writing tool to install the image you have downloaded on your SD card.  
 Etcher (​https://etcher.io/) is a graphical SD card writing tool that works on Mac OS, Linux and Windows, and is the easiest option for most users.
 
 To write your image with Etcher:
@@ -24,15 +23,18 @@ To write your image with Etcher:
 * Select the SD card you wish to write your image to.
 * Review your selections and click 'Flash!' to begin writing data to the SD card.
 
-Booting 
-1. Begin with your Raspberry Pi powered off. Remove the current (Raspbian or other) microSD card from the board, and store it somewhere safe. 
-2. Next, insert the Gentoo microSD card into the Raspberry Pi. Apply power. 
+## Booting
+* Begin with your Raspberry Pi powered off. 
+* Remove the current (Raspbian or other) microSD card from the board, and store it somewhere safe.
+* Next, insert the Gentoo microSD card into the Raspberry Pi.
+* Apply power.
 
-Configuring Gentoo 
-1. Change passwords 
-The initial root password on the image is ​raspberrypi64
-The password for demouser (“Demo User”) is also ​raspberrypi64
-When logged in as demouser, it is sensible to change the password (from raspberrypi64) and root's password (also from raspberrypi64).
+## Configuring Gentoo
+### Change passwords (Mandatory)
+The initial root password on the image is ​`raspberrypi64`  
+The password for demouser (“Demo User”) is also ​`raspberrypi64`
+
+When logged in as demouser, it is sensible to change the password and root's password.  
 Open a ​terminal window​ and do this now:
 ```
 demouser@pi64 ~ $ ​passwd
@@ -50,3 +52,162 @@ passwd: password updated successfully
 pi64 ~ # ​exit
 demouser@pi64 ~ $
 ```
+
+### Create your own account (Optional)
+If you want to create your own account, you can do so easily.  
+Open a terminal, su to root, then issue (adapting with your own details):
+```
+demouser@pi64 ~ $ ​su
+Password: ​<type your root password and press Enter, to become root>
+pi64 ~ # ​useradd --create-home --groups "adm,disk,lp,wheel,audio,video,cdrom,usb,users,plugdev,portage" --shell /bin/bash <type your new username>
+pi64 ~ # ​passwd <type your new username>
+New password: ​<type your desired password for the new user, and press Enter>
+Retype new password: ​<type the desired password again, and press Enter>
+passwd: password updated successfully
+```
+You can then log out of demouser, and log into your new account, using the username and password just set up.  
+Then, once logged in, you can delete the demouser account if you like.  
+Open a terminal, su to root, then:
+```
+pi64 ~ # ​userdel --remove demouser
+```
+Also, if you want your new user to be automatically logged in on boot (as demouser was), substitute your new username for demouser in the file `/etc/lightdm/lightdm.conf.d/50-autologin-demouser.conf​` (and if you do not want auto-login, this file may safely be deleted).
+
+### Disable graphical desktop user interface (Optional)
+If you want to run a dedicated server program on your Raspberry Pi 3 (for example, a cryptocurrency miner), you will not generally want (or need) the graphical desktop user interface.  
+To disable it, issue (as root):
+```
+pi64 ~ # ​rc-update del xdm default
+```
+Reboot your system. You will now have a standard terminal login available only, which greatly saves on system resources.
+
+### Disable auto-update (Optional)
+Next, ensure that your system will not auto-update (since this can cause high system load at an unpredictable moment).  
+Log in as root, then do:
+```
+pi64 ~ # ​echo "dev-embedded/rpi3-64bit-meta -weekly-genup" > /etc/portage/package.use/rpi3-64bit-meta
+pi64 ~ # ​emerge -v rpi3-64bit-meta
+```
+
+### Disable ssh root login (Optional)
+Log in as root, then enter:
+```
+pi64 ~ # ​nano -w /etc/ssh/sshd_config
+```
+Navigate with the arrow keys to ​`PermitRootLogin`​ and change the `​yes`​ into a ​`no`​.  
+Then remove the `​#`​ from the ​`MaxAuthTries` ​line:
+```
+PermitRootLogin no
+MaxAuthTries 6
+```
+To save your modifications, press ​`ctrl+x​`, followed by ​`y`​, then ​`Enter`​.
+
+### Set up a firewall (Recommended)
+It is ​**highly recommended​** to set up a firewall since your Raspberry Pi is going to be permanently exposed to Internet.
+* Install iptables (as root):
+```
+pi64 ~ #​ emerge --ask --quiet net-firewall/iptables
+```
+* First save a blank firewall rule set and start the firewall:
+```
+pi64 ~ #​ rc-service iptables save
+pi64 ~ #​ rc-service iptables start
+```
+* Start firewall on boot:
+```
+pi64 ~ # ​rc-update add iptables default
+```
+* Create firewall rules:
+```
+pi64 ~ # ​nano -w ~/firewall
+```
+* Paste the following lines:
+```
+#!/bin/bash
+# setup basic IPv4 firewall
+
+# flush any pre-existing setup
+iptables -F
+iptables -X
+iptables -Z
+for TBL in nat mangle raw; do
+    iptables -F -t "${TBL}"
+done
+
+# setup default stance (drop input and forward, accept output)
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT ACCEPT
+
+# override default stance for certain permitted inputs
+# loopback
+iptables -A INPUT -i lo -j ACCEPT
+# replies on existing connections
+iptables -A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+# ssh
+iptables -A INPUT -p tcp -m tcp --dport ssh -j ACCEPT
+# XSN wallet (open tcp on port 62583)
+iptables -A INPUT -p tcp -m tcp --dport 62583 -j ACCEPT
+
+# END OF SCRIPT
+```
+To save your modifications, press ​`ctrl+x`​, followed by `​y`​, then ​`Enter`
+* After saving your desired firewall rules, make the file executable:
+```
+pi64 ~ # ​chmod +x ~/firewall
+```
+* Launch it to load your firewall rules into iptables:
+```
+pi64 ~ # ​~/firewall
+```
+* Save your iptables so they are available the next time iptables service is loaded:
+```
+pi64 ~ # ​/etc/init.d/iptables save
+```
+* Start the firewall and make it start on boot:
+```
+pi64 ~ # ​rc-service iptables start
+pi64 ~ # ​rc-update add iptables boot
+```
+* Show firewall rules:
+```
+pi64 ~ # ​iptables -L -n -v
+```
+### Improve Swap Perfomance with an USB stick (Recommended)
+As shipped, the gentoo-on-rpi3-64bit image utilizes, for convenience, a small swapfile (512 MiB) on the system's root partition (at `/var/cache/swap/swap1`).  
+However, if you use your Raspberry Pi 3 for memory-intensive tasks, such as large package compiles, you may find that when configured in this manner swap paging slows your system significantly (as Raspberry Pi 3 only have 1 GiB of physical memory, and it is easy for the I/O to a single device to become congested).
+
+To improve performance, you can set up a dedicated swap device on a different bus from your image's root filing system (rootfs). So, for example, if you have your image on a microSD card, you could set up a swap on USB stick.  
+With this done, you can safely turn off your original rootfs swapfile (and delete it, to save space).
+
+
+## Compiling Wallet
+Warning: Compiling the wallet takes many HOURS! 
+ If you don’t want to compile, feel free to ​download my binaries​: pi64 ~ # ​exit demouser@pi64 ~ $ ​wget https://drive.google.com/open?id=1rKgzjsK-UNURngW-vPROBr2yrSI-AGN5 then ​skip to the next part​ (Configure and Start Headless Wallet). 
+ If you want to compile the wallet yourself, do as follows: 
+1. Update Gentoo If you are going to compile the wallet from source code, you will need to update Gentoo using the ​genup ​script (you have to be logged as root). Warning: Updating Gentoo for the first time may take a few hours! 
+ 
+pi64 ~ # ​genup 2. Add dependencies In order to build the wallet from source code, you will need to add a few dependencies (you have to be logged as root). 
+ 
+pi64 ~ # ​emerge --ask --quiet net-libs/miniupnpc sys-libs/db:4.8 media-gfx/qrencode dev-libs/univalue net-libs/zeromq 
+ 
+Once done, logout from root: 
+ 
+pi64 ~ # ​exit demouser@pi64 ~ $ 
+3. Download Wallet Source Code demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.14.tar.gz 4. Extract tar.gz file demouser@pi64 ~ $ ​tar xfvz v1.0.14.tar.gz 
+6 
+ 
+ 
+XSN Address: 7SrMH5RbLK3Tde14HP7qJq3Bc1vNwHsigT 
+XSN headless wallet on 64-bit Gentoo for Raspberry Pi 3 B / B+ (Installation guide) by Hermes-Esus (2018-08-16) 
+5. Build demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/ demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh 
+ 
+C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core. On systems with less (like Raspberry Pi which has 1GB), gcc can be tuned to conserve memory with additional CXXFLAGS  (--param ggc-min-expand=1 --param ggc-min-heapsize=32768): 
+ 
+demouser@pi64 ~/XSN-1.0.14 $ ​./configure --without-gui CXXFLAGS="-g -O2 --param ggc-min-expand=1 --param ggc-min-heapsize=32768" 
+ 
+Once done, enter: 
+ 
+demouser@pi64 ~/XSN-1.0.14 $ ​make 
+ Once finished, you will find ​xsnd​ & ​xsn-cli ​files in ~/XSN-1.0.14/src/ folder. You can strip ​xsnd​ & ​xsn-cli ​files to reduce their size: 
+ demouser@pi64 ~/XSN-1.0.14 $ ​cd ./src/ demouser@pi64 ~/XSN-1.0.14/src $ ​strip xsnd && strip xsn-cli demouser@pi64 ~/XSN-1.0.14/src $ ​cd ~ 
