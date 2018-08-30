@@ -47,6 +47,14 @@ Open a Terminal Window and enter:
 ```
 sudo apt install ufw python virtualenv git unzip pv build-essential libtool autotools-dev automake pkg-config libssl-dev libevent-dev bsdmainutils python3 libboost-all-dev libminiupnpc-dev libzmq3-dev libqt5gui5 libqt5core5a libqt5dbus5 qttools5-dev qttools5-dev-tools libprotobuf-dev protobuf-compiler libqrencode-dev
 ```
+### Install BerkeleyDB 4.8
+Open a Terminal Window and enter:
+```
+sudo apt-get install software-properties-common
+sudo add-apt-repository ppa:bitcoin/bitcoin
+sudo apt-get update
+sudo apt-get install libdb4.8-dev libdb4.8++-dev
+```
 ### Set up a firewall
 Open a Terminal Window and enter:
 ```
