@@ -251,7 +251,7 @@ Filename    Type        Size       Used  Priority
 Again, your output will likely differ from the above, but the important thing to check is that the partition filename listed by `/proc/swaps` matches that output by the readlink command.
 
 ## To compile, or not to compile, that is the question
-> Caution: Compiling the wallet takes many HOURS!
+> **Caution: Compiling the wallet takes many HOURS!**
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
 pi64 ~ # ​exit
@@ -262,29 +262,54 @@ then ​skip to the [[Configure and Start Headless Wallet|https://github.com/her
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
 
 ## Compiling Wallet 
-1. Update Gentoo If you are going to compile the wallet from source code, you will need to update Gentoo using the ​genup ​script (you have to be logged as root). Warning: Updating Gentoo for the first time may take a few hours! 
- 
-pi64 ~ # ​genup 2. Add dependencies In order to build the wallet from source code, you will need to add a few dependencies (you have to be logged as root). 
- 
-pi64 ~ # ​emerge --ask --quiet net-libs/miniupnpc sys-libs/db:4.8 media-gfx/qrencode dev-libs/univalue net-libs/zeromq 
- 
-Once done, logout from root: 
- 
-pi64 ~ # ​exit demouser@pi64 ~ $ 
-3. Download Wallet Source Code demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.14.tar.gz 4. Extract tar.gz file demouser@pi64 ~ $ ​tar xfvz v1.0.14.tar.gz 
+# Update Gentoo
 
- 
- 
-Build demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/ demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh 
- 
-C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core. On systems with less (like Raspberry Pi which has 1GB), gcc can be tuned to conserve memory with additional CXXFLAGS  (--param ggc-min-expand=1 --param ggc-min-heapsize=32768): 
- 
-demouser@pi64 ~/XSN-1.0.14 $ ​./configure --without-gui CXXFLAGS="-g -O2 --param ggc-min-expand=1 --param ggc-min-heapsize=32768" 
- 
-Once done, enter: 
- 
-demouser@pi64 ~/XSN-1.0.14 $ ​make 
- Once finished, you will find ​xsnd​ & ​xsn-cli ​files in ~/XSN-1.0.14/src/ folder. You can strip ​xsnd​ & ​xsn-cli ​files to reduce their size: 
- demouser@pi64 ~/XSN-1.0.14 $ ​cd ./src/ demouser@pi64 ~/XSN-1.0.14/src $ ​strip xsnd && strip xsn-cli demouser@pi64 ~/XSN-1.0.14/src $ ​cd ~ 
+If you are going to compile the wallet from source code, you will need to update Gentoo using the ​`genup` ​script (you have to be logged as root). 
+> **Caution: Updating Gentoo for the first time may take a few hours!**
+```
+pi64 ~ # ​genup
+```
+# Add dependencies
 
+In order to build the wallet from source code, you will need to add a few dependencies (you have to be logged as root).
+```
+pi64 ~ # ​emerge --ask --quiet net-libs/miniupnpc sys-libs/db:4.8 media-gfx/qrencode dev-libs/univalue net-libs/zeromq
+```
+Once done, logout from root:
+```
+pi64 ~ # ​exit
+demouser@pi64 ~ $
+```
+# Download Wallet Source Code
+```
+demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.15.tar.gz
+```
+# Extract tar.gz file
+```
+demouser@pi64 ~ $ ​tar xfvz v1.0.15.tar.gz
+``` 
+# Build
+```
+demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/
+demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh
+```
+ 
+C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
+On systems with less (like Raspberry Pi which has 1GB), I highly recommend you to use an [[USB stick as Swap device]|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling].
+```
+demouser@pi64 ~/XSN-1.0.14 $ ​./configure --without-gui --disable-tests --disable-bench
+```
+Once done, enter:
+```
+demouser@pi64 ~/XSN-1.0.14 $ ​make
+```
+Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.14/src/` folder.
+
+You can strip ​`xsnd​` & ​`xsn-cli` ​files to reduce their size:
+```
+demouser@pi64 ~/XSN-1.0.14 $ ​cd ./src/
+demouser@pi64 ~/XSN-1.0.14/src $ ​strip xsnd && strip xsn-cli
+demouser@pi64 ~/XSN-1.0.14/src $ ​cd ~
+demouser@pi64 ~ $
+```
 ## Configure and Start Headless Wallet
