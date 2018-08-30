@@ -328,7 +328,9 @@ demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsn-cli ~/.xsncore/
 ```
 ### In both cases, continue as follows:
 ```
-demouser@pi64 ~ $ ​chmod 777 ~/.xsncore/xsn*
+demouser@pi64 ~ $ su
+pi64 ~ # ​chmod 777 ~/home/demouser/.xsncore/xsn*
+pi64 ~ # exit
 demouser@pi64 ~ $ ​nano ~/.xsncore/xsn.conf
 ```
 * Enter the following lines:
