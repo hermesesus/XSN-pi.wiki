@@ -81,7 +81,7 @@ pi64 ~ # ​echo "dev-embedded/rpi3-64bit-meta -weekly-genup" > /etc/portage/pac
 pi64 ~ # ​emerge -v rpi3-64bit-meta
 ```
 
-### Disable ssh root login (Optional)
+### Disable SSH root login (Optional)
 Log in as root, then enter:
 ```
 pi64 ~ # ​nano -w /etc/ssh/sshd_config
@@ -313,3 +313,63 @@ demouser@pi64 ~/XSN-1.0.15/src $ ​cd ~
 demouser@pi64 ~ $
 ```
 ## Configure and Start Headless Wallet
+### If you compiled the wallet yourself, do the following:
+```
+demouser@pi64 ~ $ ​mkdir ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/XSN-1.0.15/src/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/XSN-1.0.15/src/xsn-cli ~/.xsncore/
+```
+### If you downloaded my binaries, enter:
+```
+demouser@pi64 ~ $ ​mkdir ~/.xsncore/
+demouser@pi64 ~ $ ​tar xzvf xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsn-cli ~/.xsncore/
+```
+### In both cases, continue as follows:
+```
+demouser@pi64 ~ $ ​chmod 777 ~/.xsncore/xsn*
+demouser@pi64 ~ $ ​nano ~/.xsncore/xsn.conf
+```
+* Enter the following lines:
+```
+rpcuser=XXXXXXXXXXXXX
+rpcpassword=XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+rpcallowip=127.0.0.1
+listen=1
+server=1
+daemon=1
+maxconnections=24
+shrinkdebugfile=1
+logtimestamps=1
+```
+* Replace the fields marked with ​XXXXXXX​ as follows:
+  * rpcuser​: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
+  * rpcpassword​: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
+
+To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
+
+* Download and unzip the bootstrap:
+```
+demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
+demouser@pi64 ~ $ ​unzip bootstrap.dat.zip -d ~/.xsncore
+```
+* It is recommended to run your wallet at the lowest possible system priority (i.e. highest positive number niceness) to prevent your Raspberry Pi from “freezing” as the wallet is CPU intensive:
+```
+demouser@pi64 ~ $ ​nice -n 10 ~/.xsncore/xsnd
+```
+Let your wallet sync :)
+
+* You can check if the wallet is synced:
+```
+demouser@pi64 ~ $ ​~/.xsncore/xsn-cli getblockchaininfo
+```
+Blocks should equal headers.
+
+* You can check "AssetID":
+```
+demouser@pi64 ~ $ ​~/.xsncore/xsn-cli mnsync status
+```
+You should get "AssetID": 999.
+
+**Congratulations! Your Raspberry Pi 3 runs a headless XSN wallet!**
