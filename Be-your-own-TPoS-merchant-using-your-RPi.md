@@ -70,7 +70,7 @@ nano ~/.xsncore/merchantnode.conf
 
   * `“alias”`​ is the name of your merchant node (it can be any name you want, e.g. `tpos1`).
   * `“merchantnode IP”`​ is the external (public) IP address of your Raspberry Pi.  
-It must be a static IP address.  
+It must be a static IPv4 address.  
 The IP is followed by the port number (:62583), e.g. `172.217.18.228:62583`
   * `“merchant address privkey”`​ was generated in step 2.
   * `“txid”`​ was obtained in step 4.
