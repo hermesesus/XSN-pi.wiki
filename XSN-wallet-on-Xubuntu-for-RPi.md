@@ -293,5 +293,5 @@ Blocks should equal headers.
 ```
 You should get "AssetID": 999.
 
-**Congratulations! Your Raspberry Pi 3 runs a headless XSN wallet!**
+**Congratulations! Your Raspberry Pi 3 runs a headless XSN wallet!**  
 **You can now [set up your Raspberry Pi 3 to be your own TPoS merchant](https://github.com/hermesesus/XSN/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
