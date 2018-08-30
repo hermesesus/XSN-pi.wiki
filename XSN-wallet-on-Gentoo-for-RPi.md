@@ -73,14 +73,6 @@ pi64 ~ # ​userdel --remove demouser
 ```
 Also, if you want your new user to be automatically logged in on boot (as demouser was), substitute your new username for demouser in the file `/etc/lightdm/lightdm.conf.d/50-autologin-demouser.conf​` (and if you do not want auto-login, this file may safely be deleted).
 
-### Disable graphical desktop user interface (Optional)
-If you want to run a dedicated server program on your Raspberry Pi 3 (for example, a cryptocurrency miner), you will not generally want (or need) the graphical desktop user interface.  
-To disable it, issue (as root):
-```
-pi64 ~ # ​rc-update del xdm default
-```
-Reboot your system. You will now have a standard terminal login available only, which greatly saves on system resources.
-
 ### Disable auto-update (Optional)
 Next, ensure that your system will not auto-update (since this can cause high system load at an unpredictable moment).  
 Log in as root, then do:
@@ -209,7 +201,7 @@ The actual **UUID** you see output will be different from the one above, obvious
 
 * Editing `/etc/fstab` to Reference the New Swap Partition
 
-Next, we need to edit the `/etc/fstab file`, so it references the new swap partition. Before doing that, turn off (as root) the existing swapfile (the one at `/var/cache/swaps/swap1`):
+Next, we need to edit the `/etc/fstab` file, so it references the new swap partition. Before doing that, turn off (as root) the existing swapfile (the one at `/var/cache/swaps/swap1`):
 ```
 pi64 ~ # swapoff --verbose --all
 ```
