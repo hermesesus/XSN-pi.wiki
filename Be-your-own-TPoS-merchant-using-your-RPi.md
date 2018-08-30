@@ -120,10 +120,59 @@ nice -n 10 ~/.xsncore/xsnd
 ```
 ~/.xsncore/xsn-cli getblockchaininfo
 ```
-Blocks have to equal headers.
+`Blocks` have to equal `Headers`.
 
 * Check "AssetID":
 ```
 ~/.xsncore/xsn-cli mnsync status
 ```
-You need to get "AssetID": 999.
+You need to get `"AssetID": 999`.
+
+## 8. Start the merchantnode (on your Raspberry Pi)
+
+* Once the wallet is synced, input the following command:
+```
+~/.xsncore/xsn-cli merchantnode start-alias “alias”
+```
+> e.g. `~/.xsncore/xsn-cli merchantnode start-alias​ ​tpos1`
+* `“alias”` ​has been defined in step 5.
+* The output should be: `​"result": "successful"`
+
+## 9. Show merchantnode status (on your Raspberry Pi)
+
+* Execute the following command:
+```
+~/.xsncore/xsn-cli merchantnode list-conf
+```
+* The output should be: ​`"status": "PRE_ENABLED"`
+* You have to wait for your contract to get ​`"status": “ENABLED”​`; it usually takes 15-30 minutes.
+
+## 10. Start staking (on your Raspberry Pi)
+
+* As soon as your contract gets `​“ENABLED”`​, input the following command:
+```
+~/.xsncore/xsn-cli setgenerate true 1 true “txid”
+```
+* `“txid”`​ was obtained in step 4.
+* With this command, the merchantnode starts staking.
+
+## 11. Get staking status (on your Raspberry Pi)
+
+* Execute the following command:
+```
+~/.xsncore/xsn-cli getstakingstatus
+```
+* You should get the following output:
+```
+"validtime": true,
+"haveconnections": true,
+"walletunlocked": true,
+"mintablecoins": true,
+"enoughcoins": false,
+"mnsync": true,
+"merchantsync": true,
+"staking status": true,
+"staking tpos txid": "txid"
+```
+
+**Congratulations! Your Raspberry Pi is now staking XSN!**
