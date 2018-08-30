@@ -225,7 +225,7 @@ wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat
 ​mkdir ~/.xsncore/
 unzip bootstrap.dat.zip -d ~/.xsncore
 ```
-* Run your wallet:
+* Run your GUI wallet:
 ```
 ~/xsn-1.0.15/bin/xsn-qt
 ```
