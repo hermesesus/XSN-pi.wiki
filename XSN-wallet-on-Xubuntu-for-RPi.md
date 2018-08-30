@@ -160,7 +160,7 @@ Again, your output will likely differ from the above, but the important thing to
 ```
 wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-ubuntu-on-rpi3-64bit.tar.gz
 ```
-then ​skip to the [[Configure and Start Headless Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-headless-wallet]] chapter.
+then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#gui-or-headless]] chapter.
  
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#compiling-wallet]] chapter.
 
@@ -201,8 +201,8 @@ cd ~
 ```
 ## GUI or HEADLESS?
 According to your needs, choose between using:
-* [[GUI wallet|]]
-* [[Headless wallet|]]
+* [[GUI wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-gui-wallet]]
+* [[Headless wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-headless-wallet]]
 
 ## Configure and Start GUI Wallet
 
