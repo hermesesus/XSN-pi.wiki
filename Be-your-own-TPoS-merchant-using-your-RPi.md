@@ -12,7 +12,7 @@
 * A well configured router with port 62583 forwarded to your Raspberry Pi local IP address (usually an address like this: 192.168.X.X).
 
 # On your PC
-## Generate your “merchant address” (on your PC)
+## 1. Generate your “merchant address” (on your PC)
 
 **The “merchant address” needs to be a legacy address (address starting with X).** 
  
@@ -22,12 +22,12 @@
 ```
 getnewaddress “alias” legacy
 ```
-> e.g., `getnewaddress tpos legacy`
+> e.g. `getnewaddress tpos legacy`
 
 * The output will be called `“merchant address”`.
 * Copy the `“merchant address”` you have just generated and paste it into a local document (such as Notepad).
 
-## Generate your “merchant address privkey” (on your PC)
+## 2. Generate your “merchant address privkey” (on your PC)
 
 In the debug console, execute `dumpprivkey` followed by the `“merchant address”` you have generated from step 1:
 ```
@@ -36,7 +36,7 @@ dumpprivkey “merchant address”
 * The output will be called `“merchant address privkey”`.
 * Copy the `“merchant address privkey”` you have just generated and paste it into a local Notepad file.
 
-## Create the TPoS contract (on your PC)
+## 3. Create the TPoS contract (on your PC)
 
 * Open the TPoS tab.
 * In the ​**Merchant Address​ box**, paste the `“merchant address”` you have generated from step 1.
@@ -46,7 +46,7 @@ Remember you need to have 1 extra XSN in your wallet. For instance, you hold 10,
 * Click on ​Stake​.  
 You have just created your TPoS contract.
 
-## Obtain the Transaction ID “txid” (on your PC)
+## 4. Obtain the Transaction ID “txid” (on your PC)
 
 * Open the ​debug console ​and execute this command:
 ```
@@ -77,3 +77,53 @@ The IP is followed by the port number (:62583), e.g. `172.217.18.228:62583`
   * `“txid”`​ was obtained in step 4.
 
 To save your modifications, press `​ctrl+x`​, followed by ​`y​`, then `​Enter`.
+
+## 5. Edit “xsn.conf” file (on your Raspberry Pi)
+
+* Execute this command:
+```
+nano ~/.xsncore/xsn.conf
+```
+* Add the following lines:
+```
+merchantnode=1
+merchantnodeprivkey=“merchant address privkey”
+externalip=XXX.XXX.XXX.XXX:62583
+```
+  * `“merchant address privkey”`​ was generated in step 2.
+  * `“​externalip”​` is the same as ​`“merchantnode IP”` ​from step 5.
+
+* The “xsn.conf” file should look like this now:
+```
+rpcuser=XXXXXXXXXXXXX
+rpcpassword=XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+rpcallowip=127.0.0.1
+listen=1
+server=1
+daemon=1
+maxconnections=24
+shrinkdebugfile=1
+logtimestamps=1
+merchantnode=1
+merchantnodeprivkey=“merchant address privkey”
+externalip=XXX.XXX.XXX.XXX:62583
+```
+To save your modifications, press `​ctrl+x​`, followed by ​`y​`, then `​Enter`.
+
+## 6. Restart your Raspberry Pi XSN wallet:
+```
+nice -n 10 ~/.xsncore/xsnd
+```
+* Let your wallet sync. 
+
+* Check if the wallet is synced:
+```
+~/.xsncore/xsn-cli getblockchaininfo
+```
+Blocks have to equal headers.
+
+* Check "AssetID":
+```
+~/.xsncore/xsn-cli mnsync status
+```
+You need to get "AssetID": 999.
