@@ -183,8 +183,14 @@ With this done, you can safely turn off your original rootfs swapfile (and delet
 
 ## Compiling Wallet
 Warning: Compiling the wallet takes many HOURS! 
- If you don’t want to compile, feel free to ​download my binaries​: pi64 ~ # ​exit demouser@pi64 ~ $ ​wget https://drive.google.com/open?id=1rKgzjsK-UNURngW-vPROBr2yrSI-AGN5 then ​skip to the next part​ (Configure and Start Headless Wallet). 
- If you want to compile the wallet yourself, do as follows: 
+If you don’t want to compile, feel free to ​download my binaries​:
+```
+pi64 ~ # ​exit
+demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
+```
+then ​skip to the next part​ (Configure and Start Headless Wallet).
+ 
+If you want to compile the wallet yourself, do as follows: 
 1. Update Gentoo If you are going to compile the wallet from source code, you will need to update Gentoo using the ​genup ​script (you have to be logged as root). Warning: Updating Gentoo for the first time may take a few hours! 
  
 pi64 ~ # ​genup 2. Add dependencies In order to build the wallet from source code, you will need to add a few dependencies (you have to be logged as root). 
