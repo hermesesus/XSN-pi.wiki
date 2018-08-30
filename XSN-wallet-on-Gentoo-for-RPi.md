@@ -251,7 +251,7 @@ Filename    Type        Size       Used  Priority
 Again, your output will likely differ from the above, but the important thing to check is that the partition filename listed by `/proc/swaps` matches that output by the readlink command.
 
 ## To compile, or not to compile, that is the question
-> **Caution: Compiling the wallet takes many HOURS!**
+> **Caution: Compiling the wallet may takes many hours!**
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
 pi64 ~ # ​exit
@@ -295,7 +295,7 @@ demouser@pi64 ~/XSN-1.0.15 $ ​./autogen.sh
 ```
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
-On systems with less (like Raspberry Pi which has 1GB), I highly recommend you to use an [[USB stick as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling]].
+As the Raspberry Pi 3 has less (only 1 GB), I **highly recommend** you to use an [[USB stick as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling]].
 ```
 demouser@pi64 ~/XSN-1.0.15 $ ​./configure --without-gui --disable-tests --disable-bench
 ```
