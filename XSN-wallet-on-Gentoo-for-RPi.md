@@ -173,7 +173,7 @@ pi64 ~ # ​rc-update add iptables boot
 ```
 pi64 ~ # ​iptables -L -n -v
 ```
-### Improve Swap Perfomance with an USB stick (Recommended)
+### Improve Swap Perfomance with USB stick as Swap device (Recommended)
 As shipped, the gentoo-on-rpi3-64bit image utilizes, for convenience, a small swapfile (512 MiB) on the system's root partition (at `/var/cache/swap/swap1`).  
 However, if you use your Raspberry Pi 3 for memory-intensive tasks, such as large package compiles, you may find that when configured in this manner swap paging slows your system significantly (as Raspberry Pi 3 only have 1 GiB of physical memory, and it is easy for the I/O to a single device to become congested).
 
