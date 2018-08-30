@@ -202,12 +202,12 @@ cd ~
 ## GUI or HEADLESS?
 According to your needs, choose between using:
 * [[GUI wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-gui-wallet]]
-* [[Headless wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-headless-wallet]]
+* [[HEADLESS wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-headless-wallet]]
 
 ## Configure and Start GUI Wallet
 
 
-## Configure and Start Headless Wallet
+## Configure and Start HEADLESS Wallet
 ### If you compiled the wallet yourself, do the following:
 ```
 demouser@pi64 ~ $ ​mkdir ~/.xsncore/
