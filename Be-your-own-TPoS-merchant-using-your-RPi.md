@@ -56,7 +56,7 @@ tposcontract list
 * Copy the `"txid"` and paste it into a local Notepad file.
 
 # On your Raspberry Pi 
-## Edit “merchantnode.conf” file (on your Raspberry Pi)
+## 5. Edit “merchantnode.conf” file (on your Raspberry Pi)
 
 * Execute these commands:
 ```
@@ -78,7 +78,7 @@ The IP is followed by the port number (:62583), e.g. `172.217.18.228:62583`
 
 To save your modifications, press `​ctrl+x`​, followed by ​`y​`, then `​Enter`.
 
-## 5. Edit “xsn.conf” file (on your Raspberry Pi)
+## 6. Edit “xsn.conf” file (on your Raspberry Pi)
 
 * Execute this command:
 ```
@@ -110,7 +110,7 @@ externalip=XXX.XXX.XXX.XXX:62583
 ```
 To save your modifications, press `​ctrl+x​`, followed by ​`y​`, then `​Enter`.
 
-## 6. Restart your Raspberry Pi XSN wallet:
+## 7. Restart your Raspberry Pi XSN wallet:
 ```
 nice -n 10 ~/.xsncore/xsnd
 ```
