@@ -344,8 +344,8 @@ shrinkdebugfile=1
 logtimestamps=1
 ```
 Replace the fields marked with ​XXXXXXX​ as follows:
-  * rpcuser​: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
-  * rpcpassword​: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
+  * **rpcuser**​: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
+  * **rpcpassword​**: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
 
 To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
 
@@ -358,7 +358,7 @@ demouser@pi64 ~ $ ​unzip bootstrap.dat.zip -d ~/.xsncore
 ```
 demouser@pi64 ~ $ ​nice -n 10 ~/.xsncore/xsnd
 ```
-Let your wallet sync :)
+Let your wallet sync (it may take some time).
 
 * You can check if the wallet is synced:
 ```
