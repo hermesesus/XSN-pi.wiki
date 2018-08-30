@@ -1,1 +1,1 @@
-# Running XSN GUI wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+
+# Running XSN wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+
