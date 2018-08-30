@@ -290,26 +290,26 @@ demouser@pi64 ~ $ ​tar xfvz v1.0.15.tar.gz
 ``` 
 ### Build
 ```
-demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/
-demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh
+demouser@pi64 ~ $ ​cd ~/XSN-1.0.15/
+demouser@pi64 ~/XSN-1.0.15 $ ​./autogen.sh
 ```
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
 On systems with less (like Raspberry Pi which has 1GB), I highly recommend you to use an [[USB stick as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling]].
 ```
-demouser@pi64 ~/XSN-1.0.14 $ ​./configure --without-gui --disable-tests --disable-bench
+demouser@pi64 ~/XSN-1.0.15 $ ​./configure --without-gui --disable-tests --disable-bench
 ```
 Once done, enter:
 ```
-demouser@pi64 ~/XSN-1.0.14 $ ​make
+demouser@pi64 ~/XSN-1.0.15 $ ​make
 ```
-Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.14/src/` folder.
+Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.15/src/` folder.
 
 You can strip ​`xsnd​` & ​`xsn-cli` ​files to reduce their size:
 ```
-demouser@pi64 ~/XSN-1.0.14 $ ​cd ./src/
-demouser@pi64 ~/XSN-1.0.14/src $ ​strip xsnd && strip xsn-cli
-demouser@pi64 ~/XSN-1.0.14/src $ ​cd ~
+demouser@pi64 ~/XSN-1.0.15 $ ​cd ./src/
+demouser@pi64 ~/XSN-1.0.15/src $ ​strip xsnd && strip xsn-cli
+demouser@pi64 ~/XSN-1.0.15/src $ ​cd ~
 demouser@pi64 ~ $
 ```
 ## Configure and Start Headless Wallet
