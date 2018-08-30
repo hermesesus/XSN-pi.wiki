@@ -105,7 +105,7 @@ The actual **UUID** you see output will be different from the one above, obvious
 
 * Editing `/etc/fstab` to Reference the New Swap Partition
 
-Next, we need to edit the `/etc/fstab` file, so it references the new swap partition. Before doing that, turn off (as root) the existing swapfile (the one at `/swapfile`):
+Next, we need to edit the `/etc/fstab` file, so it references the new swap partition. Before doing that, turn off the existing swapfile (the one at `/swapfile`):
 ```
 sudo swapoff --verbose --all
 ```
@@ -153,3 +153,111 @@ Filename    Type        Size       Used  Priority
 > NB: substitute the UUID value of 4095c55e-f703-460e-bf7a-df83c6a32452, with that printed (on your system) by mkswap earlier, in the above command.
 
 Again, your output will likely differ from the above, but the important thing to check is that the partition filename listed by `/proc/swaps` matches that output by the readlink command.
+
+## To compile, or not to compile, that is the question
+> **Caution: Compiling the wallet may take many hours!**
+* If you don’t want to compile, feel free to ​download my binaries​:
+```
+wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-ubuntu-on-rpi3-64bit.tar.gz
+```
+then ​skip to the [[Configure and Start Headless Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#configure-and-start-headless-wallet]] chapter.
+ 
+* If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#compiling-wallet]] chapter.
+
+## Compiling Wallet 
+### Download Wallet Source Code
+```
+​wget https://github.com/X9Developers/XSN/archive/v1.0.15.tar.gz
+```
+### Extract tar.gz file
+```
+tar xfvz v1.0.15.tar.gz
+``` 
+### Build
+```
+cd ~/XSN-1.0.15/
+./autogen.sh
+```
+C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
+As the Raspberry Pi 3 has only 1 GB of memory, I **highly recommend** you to use an [[USB flash drive as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#improve-swap-perfomance-with-usb-flash-drive-as-swap-device-recommended-if-compiling]].
+```
+./configure --disable-tests --disable-bench
+```
+Once done, enter:
+```
+make
+```
+Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.15/src/` folder.
+
+You can strip ​`xsnd​` & ​`xsn-cli` ​files to reduce their size:
+```
+demouser@pi64 ~/XSN-1.0.15 $ ​cd ./src/
+demouser@pi64 ~/XSN-1.0.15/src $ ​strip xsnd && strip xsn-cli
+demouser@pi64 ~/XSN-1.0.15/src $ ​cd ~
+demouser@pi64 ~ $
+```
+## Configure and Start Headless Wallet
+### If you compiled the wallet yourself, do the following:
+```
+demouser@pi64 ~ $ ​mkdir ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/XSN-1.0.15/src/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/XSN-1.0.15/src/xsn-cli ~/.xsncore/
+```
+### If you downloaded my binaries, enter:
+```
+demouser@pi64 ~ $ ​mkdir ~/.xsncore/
+demouser@pi64 ~ $ ​tar xzvf xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsn-cli ~/.xsncore/
+```
+### In both cases, continue as follows:
+```
+demouser@pi64 ~ $ su
+pi64 ~ # ​chmod 777 ~/home/demouser/.xsncore/xsn*
+pi64 ~ # exit
+demouser@pi64 ~ $ ​nano ~/.xsncore/xsn.conf
+```
+* Enter the following lines:
+```
+rpcuser=XXXXXXXXXXXXX
+rpcpassword=XXXXXXXXXXXXXXXXXXXXXXXXXXXX
+rpcallowip=127.0.0.1
+listen=1
+server=1
+daemon=1
+maxconnections=24
+shrinkdebugfile=1
+logtimestamps=1
+```
+Replace the fields marked with ​XXXXXXX​ as follows:
+  * **rpcuser**​: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
+  * **rpcpassword​**: enter any string of numbers or letters, no special characters allowed (random values this will grant better security)
+
+To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
+
+* Download and unzip the bootstrap:
+```
+demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
+demouser@pi64 ~ $ ​unzip bootstrap.dat.zip -d ~/.xsncore
+```
+* It is recommended to run your wallet at the lowest possible system priority (i.e. highest positive number niceness) to prevent your Raspberry Pi from “freezing” as the wallet is CPU intensive:
+```
+demouser@pi64 ~ $ ​nice -n 10 ~/.xsncore/xsnd
+```
+Let your wallet sync (it may take some time).
+
+* You can check if the wallet is synced:
+```
+demouser@pi64 ~ $ ​~/.xsncore/xsn-cli getblockchaininfo
+```
+Blocks should equal headers.
+
+* You can check "AssetID":
+```
+demouser@pi64 ~ $ ​~/.xsncore/xsn-cli mnsync status
+```
+You should get "AssetID": 999.
+
+**Congratulations! Your Raspberry Pi 3 runs a headless XSN wallet!**
+
+**You can now [set up your Raspberry Pi 3 to be your own TPoS merchant](https://github.com/hermesesus/XSN/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
