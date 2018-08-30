@@ -262,14 +262,14 @@ then ​skip to the [[Configure and Start Headless Wallet|https://github.com/her
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
 
 ## Compiling Wallet 
-# Update Gentoo
+### Update Gentoo
 
 If you are going to compile the wallet from source code, you will need to update Gentoo using the ​`genup` ​script (you have to be logged as root). 
 > **Caution: Updating Gentoo for the first time may take a few hours!**
 ```
 pi64 ~ # ​genup
 ```
-# Add dependencies
+### Add dependencies
 
 In order to build the wallet from source code, you will need to add a few dependencies (you have to be logged as root).
 ```
@@ -280,22 +280,22 @@ Once done, logout from root:
 pi64 ~ # ​exit
 demouser@pi64 ~ $
 ```
-# Download Wallet Source Code
+### Download Wallet Source Code
 ```
 demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.15.tar.gz
 ```
-# Extract tar.gz file
+### Extract tar.gz file
 ```
 demouser@pi64 ~ $ ​tar xfvz v1.0.15.tar.gz
 ``` 
-# Build
+### Build
 ```
 demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/
 demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh
 ```
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
-On systems with less (like Raspberry Pi which has 1GB), I highly recommend you to use an [[USB stick as Swap device]|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling].
+On systems with less (like Raspberry Pi which has 1GB), I highly recommend you to use an [[USB stick as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling]].
 ```
 demouser@pi64 ~/XSN-1.0.14 $ ​./configure --without-gui --disable-tests --disable-bench
 ```
