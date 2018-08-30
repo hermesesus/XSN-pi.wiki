@@ -46,7 +46,7 @@ Remember you need to have 1 extra XSN in your wallet. For instance, you hold 10,
 * Click on ​Stake​.  
 You have just created your TPoS contract.
 
-##Obtain the Transaction ID “txid” (on your PC)
+## Obtain the Transaction ID “txid” (on your PC)
 
 * Open the ​debug console ​and execute this command:
 ```
@@ -55,3 +55,25 @@ tposcontract list
 * This will provide you with the Transaction ID (`“txid”`) of the contract you have just created.
 * Copy the `"txid"` and paste it into a local Notepad file.
 
+# On your Raspberry Pi 
+## Edit “merchantnode.conf” file (on your Raspberry Pi)
+
+* Execute these commands:
+```
+~/.xsncore/xsn-cli stop
+nano ~/.xsncore/merchantnode.conf
+```
+* Input the following line:
+```
+“alias” “merchantnode IP”:62583 “merchant address privkey” “txid”
+```
+> e.g. tpos1 172.217.18.228:62583 XXXXXXXXXX XXXXXXXXXX
+
+  * `“alias”`​ is the name of your merchant node (it can be any name you want, e.g. `tpos1`).
+  * `“merchantnode IP”`​ is the external (public) IP address of your Raspberry Pi.  
+It must be a static IP address.  
+The IP is followed by the port number (:62583), e.g. `172.217.18.228:62583`
+  * `“merchant address privkey”`​ was generated in step 2.
+  * `“txid”`​ was obtained in step 4.
+
+To save your modifications, press `​ctrl+x`​, followed by ​`y​`, then `​Enter`.
