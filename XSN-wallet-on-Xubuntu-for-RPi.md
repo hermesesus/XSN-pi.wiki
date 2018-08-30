@@ -70,7 +70,7 @@ MaxAuthTries 6
 To save your modifications, press ​`ctrl+x​`, followed by ​`y`​, then ​`Enter`​.
 
 ### Improve Swap Perfomance with USB flash drive as Swap device (Recommended if compiling)
-As shipped, the gentoo-on-rpi3-64bit image utilizes, for convenience, a small swapfile (512 MiB) on the system's root partition (at `/var/cache/swap/swap1`).  
+Xubuntu uses a swapfile on the system's root partition (at `/swapfile`).  
 However, **if you use your Raspberry Pi 3 for memory-intensive tasks, such as large package compiles**, you may find that when configured in this manner swap paging slows your system significantly (as Raspberry Pi 3 only have 1 GiB of physical memory, and it is easy for the I/O to a single device to become congested).
 
 To improve performance, you can set up a dedicated swap device on a different bus from your image's root filing system (rootfs). So, for example, if you have your image on a microSD card, you could set up a swap on USB flash drive.  
@@ -79,11 +79,11 @@ With this done, you can safely turn off your original rootfs swapfile (and delet
 * Formatting your New Swap Device
   * Select a high quality USB flash drive to use as your dedicated swap device (this doesn't need to be very high capacity - 4GB is more than adequate for most RPi3 workloads).
   * Insert the stick into your RPi3, and determine its allocated device path, by using `lsblk`. The device path will be something like `/dev/sda`, `/dev/sdb` etc.
-  * Open a terminal window, su to root, and issue:
+  * Open a terminal window, and issue:
 > NB: Substitute the actual allocated device path of your USB flash drive (e.g., `/dev/sda`, `/dev/sdb` etc.) for `/dev/sdX` in the following command.  
 > NB: What follows the `#` are explanations, do not enter them.
 ```
-pi64 ~ # fdisk /dev/sdX
+sudo fdisk /dev/sdX
 > o               # create a new DOS partition table
 > n               # then create a new partition
 > p               # which is primary
@@ -94,10 +94,10 @@ pi64 ~ # fdisk /dev/sdX
 > 82              # to "Linux swap"
 > w               # then commit changes and exit
 ```
-Once completed, issue (as root):
+Once completed, issue:
 > NB: substitute your actual target device's first partition path for `/dev/sdX1` in the following command. So, if you entered `/dev/sda` to fdisk in the previous step, use `/dev/sda1`; if you entered `/dev/sdb`, use `/dev/sdb1`.
 ```
-pi64 ~ # mkswap --label="fast-swap" /dev/sdX1
+sudo mkswap --label="fast-swap" /dev/sdX1
 Setting up swapspace version 1, size = 14.9 GiB (16004411392 bytes)
 LABEL=fast-swap, UUID=4095c55e-f703-460e-bf7a-df83c6a32452
 ```
@@ -105,17 +105,17 @@ The actual **UUID** you see output will be different from the one above, obvious
 
 * Editing `/etc/fstab` to Reference the New Swap Partition
 
-Next, we need to edit the `/etc/fstab` file, so it references the new swap partition. Before doing that, turn off (as root) the existing swapfile (the one at `/var/cache/swaps/swap1`):
+Next, we need to edit the `/etc/fstab` file, so it references the new swap partition. Before doing that, turn off (as root) the existing swapfile (the one at `/swapfile`):
 ```
-pi64 ~ # swapoff --verbose --all
+sudo swapoff --verbose --all
 ```
-Then, open `/etc/fstab` for editing (as root):
+Then, open `/etc/fstab` for editing:
 ```
-pi64 ~ # mousepad /etc/fstab &>/dev/null&
+sudo mousepad /etc/fstab &>/dev/null&
 ```
-A mousepad editor window should open (running as the root account). Modify the line that currently reads:
+A mousepad editor window should open. Modify the line that currently reads:
 ```
-/var/cache/swap/swap1 none swap sw 0 0
+/swapfile none swap sw 0 0
 ```
 so that it now reads instead:
 ```
@@ -125,9 +125,9 @@ UUID=4095c55e-f703-460e-bf7a-df83c6a32452 none swap sw 0 0
 
 Leave the rest of the file as-is. Save, and exit mousepad.
 
-Now, turn on the new swap to check it works (as root):
+Now, turn on the new swap to check it works:
 ```
-pi64 ~ # swapon --all --verbose
+sudo swapon --all --verbose
 swapon: /dev/sda1: found signature [pagesize=4096, signature=swap]
 swapon: /dev/sda1: pagesize=4096, swapsize=16004415488, devsize=16004415488
 swapon /dev/sda1
@@ -136,7 +136,7 @@ The output you see will differ from the above, obviously, but the important thin
 
 Assuming that works (and that only your new swap partition was reported), delete the old swapfile to save space:
 ```
-pi64 ~ # rm -v /var/cache/swap/swap1
+sudo rm -v /swapfile
 ```
 * Testing and Use
 
@@ -144,9 +144,9 @@ With your swap device set up, you should now reboot your RPi3, to ensure that it
 
 To do so, once your RPi3 comes back up, open a terminal window and issue:
 ```
-demouser@pi64 ~ $ readlink --canonicalize /dev/disk/by-uuid/4095c55e-f703-460e-bf7a-df83c6a32452
+readlink --canonicalize /dev/disk/by-uuid/4095c55e-f703-460e-bf7a-df83c6a32452
 /dev/sda1
-demouser@pi64 ~ $ cat /proc/swaps
+cat /proc/swaps
 Filename    Type        Size       Used  Priority
 /dev/sda1   partition   15629308   0     -2
 ```
