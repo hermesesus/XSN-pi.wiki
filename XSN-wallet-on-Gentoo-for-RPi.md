@@ -5,9 +5,9 @@
 
 ## Prerequisites
 * A Raspberry Pi 3 Model B or B+
-* An empty​ ​microSD card (32 GB strongly recommended)
+* An empty​ ​microSD card (≥ 32 GB strongly recommended)
 * A PC to decompress the 64-bit Gentoo image and write it to the microSD card
-* (Optional) An empty USB stick (≥ 4 GB) to use as a Swap device
+* (Optional) An empty USB flash drive (≥ 4 GB) to use as a Swap device
 
 ## Downloading and Writing the 64-bit Gentoo Image
 ### Download the latest image (genpi64.img.xz)
@@ -165,18 +165,18 @@ pi64 ~ # ​rc-update add iptables boot
 ```
 pi64 ~ # ​iptables -L -n -v
 ```
-### Improve Swap Perfomance with USB stick as Swap device (Recommended if compiling)
+### Improve Swap Perfomance with USB flash drive as Swap device (Recommended if compiling)
 As shipped, the gentoo-on-rpi3-64bit image utilizes, for convenience, a small swapfile (512 MiB) on the system's root partition (at `/var/cache/swap/swap1`).  
 However, **if you use your Raspberry Pi 3 for memory-intensive tasks, such as large package compiles**, you may find that when configured in this manner swap paging slows your system significantly (as Raspberry Pi 3 only have 1 GiB of physical memory, and it is easy for the I/O to a single device to become congested).
 
-To improve performance, you can set up a dedicated swap device on a different bus from your image's root filing system (rootfs). So, for example, if you have your image on a microSD card, you could set up a swap on USB stick.  
+To improve performance, you can set up a dedicated swap device on a different bus from your image's root filing system (rootfs). So, for example, if you have your image on a microSD card, you could set up a swap on USB flash drive.  
 With this done, you can safely turn off your original rootfs swapfile (and delete it, to save space).
 
 * Formatting your New Swap Device
-  * Select a high quality USB stick to use as your dedicated swap device (this doesn't need to be very high capacity - 4GB is more than adequate for most RPi3 workloads).
+  * Select a high quality USB flash drive to use as your dedicated swap device (this doesn't need to be very high capacity - 4GB is more than adequate for most RPi3 workloads).
   * Insert the stick into your RPi3, and determine its allocated device path, by using `lsblk`. The device path will be something like `/dev/sda`, `/dev/sdb` etc.
   * Open a terminal window, su to root, and issue:
-> NB: Substitute the actual allocated device path of your USB stick (e.g., `/dev/sda`, `/dev/sdb` etc.) for `/dev/sdX` in the following command.  
+> NB: Substitute the actual allocated device path of your USB flash drive (e.g., `/dev/sda`, `/dev/sdb` etc.) for `/dev/sdX` in the following command.  
 > NB: What follows the `#` are explanations, do not enter them.
 ```
 pi64 ~ # fdisk /dev/sdX
@@ -295,7 +295,7 @@ demouser@pi64 ~/XSN-1.0.15 $ ​./autogen.sh
 ```
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
-As the Raspberry Pi 3 has only 1 GB of memory, I **highly recommend** you to use an [[USB stick as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-stick-as-swap-device-recommended-if-compiling]].
+As the Raspberry Pi 3 has only 1 GB of memory, I **highly recommend** you to use an [[USB flash drive as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-flash-drive-as-swap-device-recommended-if-compiling]].
 ```
 demouser@pi64 ~/XSN-1.0.15 $ ​./configure --without-gui --disable-tests --disable-bench
 ```
