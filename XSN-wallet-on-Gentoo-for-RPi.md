@@ -234,6 +234,25 @@ Assuming that works (and that only your new swap partition was reported), delete
 ```
 pi64 ~ # rm -v /var/cache/swap/swap1
 ```
+* Testing and Use
+
+With your swap device set up, you should now reboot your RPi3, to ensure that it is properly activated (via `/etc/fstab`) at startup.
+
+To do so, once your RPi3 comes back up, open a terminal window and issue:
+```
+demouser@pi64 ~ $ readlink --canonicalize /dev/disk/by-uuid/4095c55e-f703-460e-bf7a-df83c6a32452
+/dev/sda1
+demouser@pi64 ~ $ cat /proc/swaps
+Filename    Type        Size       Used  Priority
+/dev/sda1   partition   15629308   0     -2
+```
+NB: substitute the UUID value of 4095c55e-f703-460e-bf7a-df83c6a32452, with that printed (on your system) by mkswap earlier, in the above command. We use readlink to locate the 'standard form' name for this partition (/dev/sda1 or whatever) - if you have multiple devices on your USB bus, it is possible this will have changed on reboot (which is exactly why we used UUID-based naming in `/etc/fstab`, of course).
+
+Again, your output will likely differ from the above, but the important thing to check is that the partition filename listed by `/proc/swaps` matches that output by the readlink command.
+
+If so, then congratulations! You have successfully migrated your swapfile, and you should find that your system has much better performance under load.
+
+Finally, one cautionary note: when your system is running, you must never unplug the swap device while it is active - doing so is likely to crash your system. If you do need to remove the device for some reason while the system is running, remember to turn off swapping first (via `swapoff --verbose --all`).
 
 ## Compiling Wallet
 Warning: Compiling the wallet takes many HOURS! 
