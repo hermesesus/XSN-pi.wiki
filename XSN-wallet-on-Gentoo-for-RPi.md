@@ -246,24 +246,22 @@ demouser@pi64 ~ $ cat /proc/swaps
 Filename    Type        Size       Used  Priority
 /dev/sda1   partition   15629308   0     -2
 ```
-NB: substitute the UUID value of 4095c55e-f703-460e-bf7a-df83c6a32452, with that printed (on your system) by mkswap earlier, in the above command. We use readlink to locate the 'standard form' name for this partition (/dev/sda1 or whatever) - if you have multiple devices on your USB bus, it is possible this will have changed on reboot (which is exactly why we used UUID-based naming in `/etc/fstab`, of course).
+> NB: substitute the UUID value of 4095c55e-f703-460e-bf7a-df83c6a32452, with that printed (on your system) by mkswap earlier, in the above command.
 
 Again, your output will likely differ from the above, but the important thing to check is that the partition filename listed by `/proc/swaps` matches that output by the readlink command.
 
-If so, then congratulations! You have successfully migrated your swapfile, and you should find that your system has much better performance under load.
-
-Finally, one cautionary note: when your system is running, you must never unplug the swap device while it is active - doing so is likely to crash your system. If you do need to remove the device for some reason while the system is running, remember to turn off swapping first (via `swapoff --verbose --all`).
-
-## Compiling Wallet
-Warning: Compiling the wallet takes many HOURS! 
-If you don’t want to compile, feel free to ​download my binaries​:
+## To compile, or not to compile, that is the question
+> Caution: Compiling the wallet takes many HOURS!
+* If you don’t want to compile, feel free to ​download my binaries​:
 ```
 pi64 ~ # ​exit
 demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
 ```
-then ​skip to the next part​ (Configure and Start Headless Wallet).
+then ​skip to the Configure and Start Headless Wallet chapter.
  
-If you want to compile the wallet yourself, do as follows: 
+* If you want to compile the wallet yourself, go to Compiling Wallet chapter.
+
+## Compiling Wallet 
 1. Update Gentoo If you are going to compile the wallet from source code, you will need to update Gentoo using the ​genup ​script (you have to be logged as root). Warning: Updating Gentoo for the first time may take a few hours! 
  
 pi64 ~ # ​genup 2. Add dependencies In order to build the wallet from source code, you will need to add a few dependencies (you have to be logged as root). 
@@ -290,3 +288,5 @@ Once done, enter:
 demouser@pi64 ~/XSN-1.0.14 $ ​make 
  Once finished, you will find ​xsnd​ & ​xsn-cli ​files in ~/XSN-1.0.14/src/ folder. You can strip ​xsnd​ & ​xsn-cli ​files to reduce their size: 
  demouser@pi64 ~/XSN-1.0.14 $ ​cd ./src/ demouser@pi64 ~/XSN-1.0.14/src $ ​strip xsnd && strip xsn-cli demouser@pi64 ~/XSN-1.0.14/src $ ​cd ~ 
+
+## Configure and Start Headless Wallet
