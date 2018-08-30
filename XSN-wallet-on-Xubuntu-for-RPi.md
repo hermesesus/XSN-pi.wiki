@@ -163,7 +163,13 @@ Filename    Type        Size       Used  Priority
 Again, your output will likely differ from the above, but the important thing to check is that the partition filename listed by `/proc/swaps` matches that output by the readlink command.
 
 ## To compile, or not to compile, that is the question
-> **Caution: Compiling the wallet may take many hours!**
+> ### Disclaimer about binaries
+> As a general rule, I advice you to always compile binaries yourself, especially in crypto.  
+> But if you want to **test** the XSN wallet on Raspberry Pi without waiting hours of compiling, I provide you the binaries.  
+> I compiled these binaries on my Raspberry Pi 3 Model B+, from the source code available on the official XSN Git:
+> https://github.com/X9Developers/XSN/releases  
+> I do not assume any liability that may occur due to the use of these binaries.
+
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
 wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-ubuntu-on-rpi3-64bit.tar.gz
@@ -171,6 +177,7 @@ wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-ubun
 then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#gui-or-headless]] chapter.
  
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#compiling-wallet]] chapter.
+> **Caution: Compiling the wallet may take many hours!**
 
 ## Compiling Wallet 
 ### Download Wallet Source Code
