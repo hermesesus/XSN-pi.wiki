@@ -187,15 +187,26 @@ Once done, enter:
 ```
 make
 ```
-Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.15/src/` folder.
+Compiling may take several hours. Once finished, you will find:
+* `​xsnd`​ and `​xsn-cli` binaries in `~/XSN-1.0.15/src/` folder.
+* `xsn-qt` binary in `~/XSN-1.0.15/src/qt/` folder.
 
-You can strip ​`xsnd​` & ​`xsn-cli` ​files to reduce their size:
+You can strip ​`xsnd​`, ​`xsn-cli` and `xsn-qt` ​files to reduce their size:
 ```
-demouser@pi64 ~/XSN-1.0.15 $ ​cd ./src/
-demouser@pi64 ~/XSN-1.0.15/src $ ​strip xsnd && strip xsn-cli
-demouser@pi64 ~/XSN-1.0.15/src $ ​cd ~
-demouser@pi64 ~ $
+​cd ~/XSN-1.0.15/src/
+​strip xsnd && strip xsn-cli
+​cd ~/XSN-1.0.15/src/qt/
+​strip xsn-qt
+cd ~
 ```
+## GUI or HEADLESS?
+According to your needs, choose between using:
+* [[GUI wallet|]]
+* [[Headless wallet|]]
+
+## Configure and Start GUI Wallet
+
+
 ## Configure and Start Headless Wallet
 ### If you compiled the wallet yourself, do the following:
 ```
