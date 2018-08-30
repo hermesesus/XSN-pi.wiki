@@ -3,7 +3,7 @@
 ## Prerequisites
 * A Raspberry Pi 3 Model B or B+
 * An empty​ ​microSD card (≥ 32 GB strongly recommended)
-* An empty USB flash drive (≥ 4 GB) for the Xubuntu installer (and possibly later as a [[Swap device|]])
+* An empty USB flash drive (≥ 4 GB) for the Xubuntu installer (and possibly later as a [[Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#improve-swap-perfomance-with-usb-flash-drive-as-swap-device-recommended-if-compiling]])
 * A PC to copy the 64-bit Xubuntu installer files to the USB flash drive
 
 ## Downloading and Writing the 64-bit Xubuntu installer
