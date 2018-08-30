@@ -257,9 +257,9 @@ Again, your output will likely differ from the above, but the important thing to
 pi64 ~ # ​exit
 demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
 ```
-then ​skip to the Configure and Start Headless Wallet chapter.
+then ​skip to the [[Configure and Start Headless Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-headless-wallet]] chapter.
  
-* If you want to compile the wallet yourself, go to Compiling Wallet chapter.
+* If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
 
 ## Compiling Wallet 
 1. Update Gentoo If you are going to compile the wallet from source code, you will need to update Gentoo using the ​genup ​script (you have to be logged as root). Warning: Updating Gentoo for the first time may take a few hours! 
@@ -272,12 +272,10 @@ Once done, logout from root:
  
 pi64 ~ # ​exit demouser@pi64 ~ $ 
 3. Download Wallet Source Code demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.14.tar.gz 4. Extract tar.gz file demouser@pi64 ~ $ ​tar xfvz v1.0.14.tar.gz 
-6 
+
  
  
-XSN Address: 7SrMH5RbLK3Tde14HP7qJq3Bc1vNwHsigT 
-XSN headless wallet on 64-bit Gentoo for Raspberry Pi 3 B / B+ (Installation guide) by Hermes-Esus (2018-08-16) 
-5. Build demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/ demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh 
+Build demouser@pi64 ~ $ ​cd ~/XSN-1.0.14/ demouser@pi64 ~/XSN-1.0.14 $ ​./autogen.sh 
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core. On systems with less (like Raspberry Pi which has 1GB), gcc can be tuned to conserve memory with additional CXXFLAGS  (--param ggc-min-expand=1 --param ggc-min-heapsize=32768): 
  
