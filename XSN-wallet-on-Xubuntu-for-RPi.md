@@ -168,29 +168,29 @@ Again, your output will likely differ from the above, but the important thing to
 > But if you want to **test** the XSN wallet on Raspberry Pi without waiting hours of compiling, I provide you the binaries.  
 > I compiled these binaries on my Raspberry Pi 3 Model B+, from the source code available on the official XSN Git:
 > https://github.com/X9Developers/XSN/releases  
-> I do not assume any liability that may occur due to the use of these binaries.
+> These binaries are provided "as is", without warranty of any kind. I do not assume any liability.
 
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
-wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-ubuntu-on-rpi3-64bit.tar.gz
+wget https://github.com/hermesesus/XSN/releases/download/v1.0.16/xsn-1.0.16-xubuntu-on-rpi3-64bit.tar.gz
 ```
 then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#gui-or-headless]] chapter.
  
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#compiling-wallet]] chapter.
-> **Caution: Compiling the wallet may take many hours!**
+> **Caution: Compiling the wallet may take several hours!**
 
 ## Compiling Wallet 
 ### Download Wallet Source Code
 ```
-​wget https://github.com/X9Developers/XSN/archive/v1.0.15.tar.gz
+​wget https://github.com/X9Developers/XSN/archive/v1.0.16.tar.gz
 ```
 ### Extract tar.gz file
 ```
-tar xfvz v1.0.15.tar.gz
+tar xfvz v1.0.16.tar.gz
 ``` 
 ### Build
 ```
-cd ~/XSN-1.0.15/
+cd ~/XSN-1.0.16/
 ./autogen.sh
 ```
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
@@ -203,14 +203,14 @@ Once done, enter:
 make
 ```
 Compiling may take several hours. Once finished, you will find:
-* `​xsnd`​ and `​xsn-cli` binaries in `~/XSN-1.0.15/src/` folder.
-* `xsn-qt` binary in `~/XSN-1.0.15/src/qt/` folder.
+* `​xsnd`​ and `​xsn-cli` binaries in `~/XSN-1.0.16/src/` folder.
+* `xsn-qt` binary in `~/XSN-1.0.16/src/qt/` folder.
 
 You can strip ​`xsnd​`, ​`xsn-cli` and `xsn-qt` ​files to reduce their size:
 ```
-​cd ~/XSN-1.0.15/src/
+​cd ~/XSN-1.0.16/src/
 ​strip xsnd && strip xsn-cli
-​cd ~/XSN-1.0.15/src/qt/
+​cd ~/XSN-1.0.16/src/qt/
 ​strip xsn-qt
 cd ~
 ```
@@ -222,17 +222,17 @@ According to your needs, choose between using:
 ## Configure and Start GUI Wallet
 ### If you compiled the wallet yourself, do the following:
 ```
-mkdir ~/xsn-1.0.15/
-mkdir ~/xsn-1.0.15/bin/
-​cp ~/XSN-1.0.15/src/qt/xsn-qt ~/xsn-1.0.15/bin/
+mkdir ~/xsn-1.0.16/
+mkdir ~/xsn-1.0.16/bin/
+​cp ~/XSN-1.0.16/src/qt/xsn-qt ~/xsn-1.0.16/bin/
 ```
 ### If you downloaded my binaries, enter:
 ```
-​tar xzvf xsn-1.0.15-ubuntu-on-rpi3-64bit.tar.gz
+​tar xzvf xsn-1.0.16-xubuntu-on-rpi3-64bit.tar.gz
 ```
 ### In both cases, continue as follows:
 ```
-sudo chmod 777 ~/xsn-1.0.15/bin/xsn*
+sudo chmod 777 ~/xsn-1.0.16/bin/xsn*
 ```
 * Download and unzip the bootstrap:
 ```
@@ -242,7 +242,7 @@ unzip bootstrap.dat.zip -d ~/.xsncore
 ```
 * Run your GUI wallet:
 ```
-~/xsn-1.0.15/bin/xsn-qt
+~/xsn-1.0.16/bin/xsn-qt
 ```
 Let your wallet sync (it may take some time).
 
@@ -252,15 +252,15 @@ Let your wallet sync (it may take some time).
 ### If you compiled the wallet yourself, do the following:
 ```
 ​mkdir ~/.xsncore/
-​cp ~/XSN-1.0.15/src/xsnd ~/.xsncore/
-​cp ~/XSN-1.0.15/src/xsn-cli ~/.xsncore/
+​cp ~/XSN-1.0.16/src/xsnd ~/.xsncore/
+​cp ~/XSN-1.0.16/src/xsn-cli ~/.xsncore/
 ```
 ### If you downloaded my binaries, enter:
 ```
 ​mkdir ~/.xsncore/
-tar xzvf xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
-​cp ~/xsn-1.0.15/bin/xsnd ~/.xsncore/
-​cp ~/xsn-1.0.15/bin/xsn-cli ~/.xsncore/
+tar xzvf xsn-1.0.16-xubuntu-on-rpi3-64bit.tar.gz
+​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
+​cp ~/xsn-1.0.16/bin/xsn-cli ~/.xsncore/
 ```
 ### In both cases, continue as follows:
 ```
