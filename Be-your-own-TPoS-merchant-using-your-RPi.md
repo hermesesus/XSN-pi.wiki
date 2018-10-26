@@ -111,7 +111,7 @@ To save your modifications, press `​ctrl+x​`, followed by ​`y​`, then `�
 
 ## 7. Restart your Raspberry Pi XSN wallet:
 ```
-nice -n 10 ~/.xsncore/xsnd
+~/.xsncore/xsnd
 ```
 * Let your wallet sync. 
 
