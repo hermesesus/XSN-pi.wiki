@@ -256,17 +256,17 @@ Again, your output will likely differ from the above, but the important thing to
 > But if you want to **test** the XSN wallet on Raspberry Pi without waiting hours of compiling, I provide you the binaries.  
 > I compiled these binaries on my Raspberry Pi 3 Model B+, from the source code available on the official XSN Git:
 > https://github.com/X9Developers/XSN/releases  
-> I do not assume any liability that may occur due to the use of these binaries.
+> These binaries are provided "as is", without warranty of any kind. I do not assume any liability.
 
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
 pi64 ~ # ​exit
-demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.15/xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.16/xsn-1.0.16-gentoo-on-rpi3-64bit.tar.gz
 ```
 then ​skip to the [[Configure and Start Headless Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-headless-wallet]] chapter.
  
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
-> **Caution: Compiling the wallet may take many hours!**
+> **Caution: Compiling the wallet may take several hours!**
 
 ## Compiling Wallet 
 ### Update Gentoo
@@ -289,49 +289,49 @@ demouser@pi64 ~ $
 ```
 ### Download Wallet Source Code
 ```
-demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.15.tar.gz
+demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/archive/v1.0.16.tar.gz
 ```
 ### Extract tar.gz file
 ```
-demouser@pi64 ~ $ ​tar xfvz v1.0.15.tar.gz
+demouser@pi64 ~ $ ​tar xfvz v1.0.16.tar.gz
 ``` 
 ### Build
 ```
-demouser@pi64 ~ $ ​cd ~/XSN-1.0.15/
-demouser@pi64 ~/XSN-1.0.15 $ ​./autogen.sh
+demouser@pi64 ~ $ ​cd ~/XSN-1.0.16/
+demouser@pi64 ~/XSN-1.0.16 $ ​./autogen.sh
 ```
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
 As the Raspberry Pi 3 has only 1 GB of memory, I **highly recommend** you to use an [[USB flash drive as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-flash-drive-as-swap-device-recommended-if-compiling]].
 ```
-demouser@pi64 ~/XSN-1.0.15 $ ​./configure --without-gui --disable-tests --disable-bench
+demouser@pi64 ~/XSN-1.0.16 $ ​./configure --without-gui --disable-tests --disable-bench
 ```
 Once done, enter:
 ```
-demouser@pi64 ~/XSN-1.0.15 $ ​make
+demouser@pi64 ~/XSN-1.0.16 $ ​make
 ```
-Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.15/src/` folder.
+Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN-1.0.16/src/` folder.
 
 You can strip ​`xsnd​` & ​`xsn-cli` ​files to reduce their size:
 ```
-demouser@pi64 ~/XSN-1.0.15 $ ​cd ./src/
-demouser@pi64 ~/XSN-1.0.15/src $ ​strip xsnd && strip xsn-cli
-demouser@pi64 ~/XSN-1.0.15/src $ ​cd ~
+demouser@pi64 ~/XSN-1.0.16 $ ​cd ./src/
+demouser@pi64 ~/XSN-1.0.16/src $ ​strip xsnd && strip xsn-cli
+demouser@pi64 ~/XSN-1.0.16/src $ ​cd ~
 demouser@pi64 ~ $
 ```
 ## Configure and Start Headless Wallet
 ### If you compiled the wallet yourself, do the following:
 ```
 demouser@pi64 ~ $ ​mkdir ~/.xsncore/
-demouser@pi64 ~ $ ​cp ~/XSN-1.0.15/src/xsnd ~/.xsncore/
-demouser@pi64 ~ $ ​cp ~/XSN-1.0.15/src/xsn-cli ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/XSN-1.0.16/src/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/XSN-1.0.16/src/xsn-cli ~/.xsncore/
 ```
 ### If you downloaded my binaries, enter:
 ```
 demouser@pi64 ~ $ ​mkdir ~/.xsncore/
-demouser@pi64 ~ $ ​tar xzvf xsn-1.0.15-gentoo-on-rpi3-64bit.tar.gz
-demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsnd ~/.xsncore/
-demouser@pi64 ~ $ ​cp ~/xsn-1.0.15/bin/xsn-cli ~/.xsncore/
+demouser@pi64 ~ $ ​tar xzvf xsn-1.0.16-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsn-cli ~/.xsncore/
 ```
 ### In both cases, continue as follows:
 ```
@@ -363,9 +363,9 @@ To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
 demouser@pi64 ~ $ ​wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
 demouser@pi64 ~ $ ​unzip bootstrap.dat.zip -d ~/.xsncore
 ```
-* It is recommended to run your wallet at the lowest possible system priority (i.e. highest positive number niceness) to prevent your Raspberry Pi from “freezing” as the wallet is CPU intensive:
+* Run your wallet:
 ```
-demouser@pi64 ~ $ ​nice -n 10 ~/.xsncore/xsnd
+demouser@pi64 ~ $ ~/.xsncore/xsnd
 ```
 Let your wallet sync (it may take some time).
 
