@@ -359,6 +359,11 @@ Let your wallet sync (it may take some time).
 
 * If you want the Headless Wallet, do as follows:
 ```
+demouser@pi64 ~ $ su
+pi64 ~ # ​chmod 777 ~/home/demouser/xsn-1.0.16/bin/xsn*
+pi64 ~ # exit
+```
+```
 demouser@pi64 ~ $ ​mkdir ~/.xsncore/
 demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
 demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsn-cli ~/.xsncore/
