@@ -250,6 +250,9 @@ Let your wallet sync (it may take some time).
 
 * If you want the Headless Wallet, do as follows:
 ```
+sudo chmod 777 ~/xsn-1.0.16/bin/xsn*
+```
+```
 ​mkdir ~/.xsncore/
 ​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
 ​cp ~/xsn-1.0.16/bin/xsn-cli ~/.xsncore/
