@@ -335,7 +335,7 @@ According to your needs, choose between using:
 * [[HEADLESS wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-headless-wallet]]
 
 ## Configure and Start GUI Wallet
-* If you want the GUI wallet, continue as follows:
+* If you want the GUI wallet, do as follows:
 ```
 demouser@pi64 ~ $ su
 pi64 ~ # ​chmod 777 ~/home/demouser/xsn-1.0.16/bin/xsn*
@@ -357,7 +357,7 @@ Let your wallet sync (it may take some time).
 
 ## Configure and Start Headless Wallet
 
-* If you want the Headless Wallet, continue as follows:
+* If you want the Headless Wallet, do as follows:
 ```
 demouser@pi64 ~ $ ​mkdir ~/.xsncore/
 demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
