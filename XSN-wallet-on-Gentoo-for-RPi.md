@@ -307,9 +307,11 @@ Once done, enter:
 ```
 demouser@pi64 ~/XSN $ ​make
 ```
-Compiling may take several hours. Once finished, you will find `​xsnd`​ & `​xsn-cli` ​files in `~/XSN/src/` folder.
+Compiling may take several hours. Once finished, you will find:
+* `​xsnd`​ and `​xsn-cli` binaries in `~/XSN/src/` folder.
+* `xsn-qt` binary in `~/XSN/src/qt/` folder.
 
-You can strip ​`xsnd​` & ​`xsn-cli` ​files to reduce their size:
+You can strip ​`xsnd​`, ​`xsn-cli` and `xsn-qt` ​files to reduce their size:
 ```
 demouser@pi64 ~/XSN $ ​cd ./src/
 demouser@pi64 ~/XSN/src $ ​strip xsnd && strip xsn-cli
