@@ -228,7 +228,7 @@ According to your needs, choose between using:
 ## Configure and Start GUI Wallet
 ### If you compiled the wallet yourself, do the following:
 
-* If you want the GUI wallet, continue as follows:
+* If you want the GUI wallet, do as follows:
 ```
 sudo chmod 777 ~/xsn-1.0.16/bin/xsn*
 ```
@@ -248,7 +248,7 @@ Let your wallet sync (it may take some time).
 
 ## Configure and Start HEADLESS Wallet
 
-* If you want the Headless Wallet, continue as follows:
+* If you want the Headless Wallet, do as follows:
 ```
 ​mkdir ~/.xsncore/
 ​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
