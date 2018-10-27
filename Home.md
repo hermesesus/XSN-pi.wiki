@@ -11,13 +11,12 @@ With the help of _Lee Nux_ (Stakenet team member) two Linux distributions were f
 * **[gentoo-on-rpi3-64bit](https://github.com/sakaki-/gentoo-on-rpi3-64bit)**, a bootable 64-bit Gentoo image for the Raspberry Pi 3 B/B+, from [Sakaki](https://github.com/sakaki-).
 * **[(unofficial) Xubuntu 18.04 64-bit](https://ubuntu-mate.community/t/aarch64-on-raspberry-pi-2-rev-1-2-3b-3b/16853)**, a Xubuntu installer for the Raspberry Pi 3 B/B+, proposed by [stillwinter](https://ubuntu-mate.community/u/stillwinter).
 
-On the **Gentoo** distribution, we could only compile the **headless wallet** (**xsnd** and **xsn-cli** binaries), because of [Gentoo's unstable Qt packages for arm64](https://packages.gentoo.org/packages/dev-qt/qtcore).  
-Luckily, on the **Xubuntu** distribution, we managed to compile the **GUI wallet** (**xsn-qt** binary, in addition to **xsnd** and **xsn-cli** binaries).
+On both **Gentoo** and **Xubuntu** distributions, we managed to compile the **headless wallet** (**xsnd** and **xsn-cli** binaries) and the **GUI wallet** (**xsn-qt** binary).
 
-**According to your needs, choose the guide that suits you:**
+**According to your preferences, choose the guide that suits you:**
 
 ## Guides
-### **[Running XSN headless wallet on 64-bit Gentoo for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi)**
+### **[Running XSN wallet on 64-bit Gentoo for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi)**
 ### **[Running XSN wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi)**
 ### **[Be your own TPoS merchant using your Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
 
