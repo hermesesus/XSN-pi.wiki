@@ -264,7 +264,6 @@ pi64 ~ # ​exit
 demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.16/xsn-1.0.16-gentoo-on-rpi3-64bit.tar.gz
 demouser@pi64 ~ $ ​tar xzvf xsn-1.0.16-gentoo-on-rpi3-64bit.tar.gz
 ```
-```
 then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#gui-or-headless]] chapter.
  
 * If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
