@@ -172,8 +172,8 @@ Again, your output will likely differ from the above, but the important thing to
 
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
-wget https://github.com/hermesesus/XSN/releases/download/v1.0.16/xsn-1.0.16-xubuntu-on-rpi3-64bit.tar.gz
-​tar xzvf xsn-1.0.16-xubuntu-on-rpi3-64bit.tar.gz
+wget https://github.com/hermesesus/XSN/releases/download/v1.0.17/xsn-1.0.17-xubuntu-on-rpi3-64bit.tar.gz
+​tar xzvf xsn-1.0.17-xubuntu-on-rpi3-64bit.tar.gz
 ```
 then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi#gui-or-headless]] chapter.
  
@@ -213,11 +213,11 @@ cd ~
 ```
 Move the built binaries:
 ```
-mkdir ~/xsn-1.0.16/
-mkdir ~/xsn-1.0.16/bin/
-​cp ~/XSN/src/xsnd ~/xsn-1.0.16/bin/
-​cp ~/XSN/src/xsn-cli ~/xsn-1.0.16/bin/
-cp ~/XSN/src/qt/xsn-qt ~/xsn-1.0.16/bin/
+mkdir ~/xsn-1.0.17/
+mkdir ~/xsn-1.0.17/bin/
+​cp ~/XSN/src/xsnd ~/xsn-1.0.17/bin/
+​cp ~/XSN/src/xsn-cli ~/xsn-1.0.17/bin/
+cp ~/XSN/src/qt/xsn-qt ~/xsn-1.0.17/bin/
 ```
 
 ## GUI or HEADLESS?
@@ -230,7 +230,7 @@ According to your needs, choose between using:
 
 * If you want the GUI wallet, do as follows:
 ```
-sudo chmod 777 ~/xsn-1.0.16/bin/xsn*
+sudo chmod 777 ~/xsn-1.0.17/bin/xsn*
 ```
 * Download and unzip the bootstrap:
 ```
@@ -240,7 +240,7 @@ unzip bootstrap.dat.zip -d ~/.xsncore
 ```
 * Run your GUI wallet:
 ```
-~/xsn-1.0.16/bin/xsn-qt
+~/xsn-1.0.17/bin/xsn-qt
 ```
 Let your wallet sync (it may take some time).
 
@@ -250,12 +250,12 @@ Let your wallet sync (it may take some time).
 
 * If you want the Headless Wallet, do as follows:
 ```
-sudo chmod 777 ~/xsn-1.0.16/bin/xsn*
+sudo chmod 777 ~/xsn-1.0.17/bin/xsn*
 ```
 ```
 ​mkdir ~/.xsncore/
-​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
-​cp ~/xsn-1.0.16/bin/xsn-cli ~/.xsncore/
+​cp ~/xsn-1.0.17/bin/xsnd ~/.xsncore/
+​cp ~/xsn-1.0.17/bin/xsn-cli ~/.xsncore/
 nano ~/.xsncore/xsn.conf
 ```
 * Enter the following lines:
