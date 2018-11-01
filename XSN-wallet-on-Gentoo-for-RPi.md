@@ -261,8 +261,8 @@ Again, your output will likely differ from the above, but the important thing to
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
 pi64 ~ # ​exit
-demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.16/xsn-1.0.16-gentoo-on-rpi3-64bit.tar.gz
-demouser@pi64 ~ $ ​tar xzvf xsn-1.0.16-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.17/xsn-1.0.17-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​tar xzvf xsn-1.0.17-gentoo-on-rpi3-64bit.tar.gz
 ```
 then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#gui-or-headless]] chapter.
  
@@ -322,11 +322,11 @@ demouser@pi64 ~ $
 ```
 Move the built binaries:
 ```
-demouser@pi64 ~ $ mkdir ~/xsn-1.0.16/
-demouser@pi64 ~ $ mkdir ~/xsn-1.0.16/bin/
-demouser@pi64 ~ $ ​cp ~/XSN/src/xsnd ~/xsn-1.0.16/bin/
-demouser@pi64 ~ $ ​cp ~/XSN/src/xsn-cli ~/xsn-1.0.16/bin/
-demouser@pi64 ~ $​ cp ~/XSN/src/qt/xsn-qt ~/xsn-1.0.16/bin/
+demouser@pi64 ~ $ mkdir ~/xsn-1.0.17/
+demouser@pi64 ~ $ mkdir ~/xsn-1.0.17/bin/
+demouser@pi64 ~ $ ​cp ~/XSN/src/xsnd ~/xsn-1.0.17/bin/
+demouser@pi64 ~ $ ​cp ~/XSN/src/xsn-cli ~/xsn-1.0.17/bin/
+demouser@pi64 ~ $​ cp ~/XSN/src/qt/xsn-qt ~/xsn-1.0.17/bin/
 ```
 
 ## GUI or HEADLESS?
@@ -338,7 +338,7 @@ According to your needs, choose between using:
 * If you want the GUI wallet, do as follows:
 ```
 demouser@pi64 ~ $ su
-pi64 ~ # ​chmod 777 ~/home/demouser/xsn-1.0.16/bin/xsn*
+pi64 ~ # ​chmod 777 ~/home/demouser/xsn-1.0.17/bin/xsn*
 pi64 ~ # exit
 ```
 * Download and unzip the bootstrap:
@@ -349,7 +349,7 @@ demouser@pi64 ~ $ unzip bootstrap.dat.zip -d ~/.xsncore
 ```
 * Run your GUI wallet:
 ```
-demouser@pi64 ~ $ ~/xsn-1.0.16/bin/xsn-qt
+demouser@pi64 ~ $ ~/xsn-1.0.17/bin/xsn-qt
 ```
 Let your wallet sync (it may take some time).
 
@@ -360,13 +360,13 @@ Let your wallet sync (it may take some time).
 * If you want the Headless Wallet, do as follows:
 ```
 demouser@pi64 ~ $ su
-pi64 ~ # ​chmod 777 ~/home/demouser/xsn-1.0.16/bin/xsn*
+pi64 ~ # ​chmod 777 ~/home/demouser/xsn-1.0.17/bin/xsn*
 pi64 ~ # exit
 ```
 ```
 demouser@pi64 ~ $ ​mkdir ~/.xsncore/
-demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsnd ~/.xsncore/
-demouser@pi64 ~ $ ​cp ~/xsn-1.0.16/bin/xsn-cli ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.17/bin/xsnd ~/.xsncore/
+demouser@pi64 ~ $ ​cp ~/xsn-1.0.17/bin/xsn-cli ~/.xsncore/
 demouser@pi64 ~ $ ​nano ~/.xsncore/xsn.conf
 ```
 * Enter the following lines:
