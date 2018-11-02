@@ -32,7 +32,7 @@ In the debug console, execute `dumpprivkey` followed by the `“merchant address
 ```
 dumpprivkey “merchant address”
 ```
-You will get a warning message along with an `authorization code`.
+You will get a warning message along with an `"authorization code"`.
 Enter this command:
 ```
 dumpprivkey “merchant address” "authorization code"
