@@ -57,7 +57,7 @@ You have just created your TPoS contract.
 tposcontract list
 ```
 * This will provide you with the Transaction ID (`“txid”`) of the contract you have just created.
-* Copy the `"txid"` and paste it into a local Notepad file.
+* Copy the `“txid”` and paste it into a local Notepad file.
 
 # On your Raspberry Pi 
 ## 5. Edit “merchantnode.conf” file (on your Raspberry Pi)
@@ -126,11 +126,11 @@ To save your modifications, press `​ctrl+x​`, followed by ​`y​`, then `�
 ```
 `Blocks` have to equal `Headers`.
 
-* Check "AssetID":
+* Check “AssetID”:
 ```
 ~/.xsncore/xsn-cli mnsync status
 ```
-You need to get `"AssetID": 999`.
+You need to get `“AssetID”: 999`.
 
 ## 8. Start the merchantnode (on your Raspberry Pi)
 
@@ -140,7 +140,7 @@ You need to get `"AssetID": 999`.
 ```
 > e.g. `~/.xsncore/xsn-cli merchantnode start-alias​ ​tpos1`
 * `“alias”` ​has been defined in step 5.
-* The output should be: `​"result": "successful"`
+* The output should be: `​“result”: “successful”`
 
 ## 9. Show merchantnode status (on your Raspberry Pi)
 
@@ -148,8 +148,8 @@ You need to get `"AssetID": 999`.
 ```
 ~/.xsncore/xsn-cli merchantnode list-conf
 ```
-* The output should be: ​`"status": "PRE_ENABLED"`
-* You have to wait for your contract to get ​`"status": “ENABLED”​`; it usually takes 15-30 minutes.
+* The output should be: ​`“status”: “PRE_ENABLED”`
+* You have to wait for your contract to get ​`“status”: “ENABLED”​`; it usually takes 15-30 minutes.
 
 ## 10. Start staking (on your Raspberry Pi)
 
@@ -168,15 +168,15 @@ You need to get `"AssetID": 999`.
 ```
 * You should get the following output:
 ```
-"validtime": true,
-"haveconnections": true,
-"walletunlocked": true,
-"mintablecoins": true,
-"enoughcoins": false,
-"mnsync": true,
-"merchantsync": true,
-"staking status": true,
-"staking tpos txid": "txid"
+“validtime”: true,
+“haveconnections”: true,
+“walletunlocked”: true,
+“mintablecoins”: true,
+“enoughcoins”: false,
+“mnsync”: true,
+“merchantsync”: true,
+“staking status”: true,
+“staking tpos txid”: “txid”
 ```
 
 **Congratulations! Your Raspberry Pi is now staking XSN!**
