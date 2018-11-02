@@ -32,6 +32,11 @@ In the debug console, execute `dumpprivkey` followed by the `“merchant address
 ```
 dumpprivkey “merchant address”
 ```
+You will get a warning message along with an `authentication code`.
+Enter this command:
+```
+dumpprivkey “merchant address” "authentication code"
+```
 * The output will be called `“merchant address privkey”`.
 * Copy the `“merchant address privkey”` you have just generated and paste it into a local Notepad file.
 
