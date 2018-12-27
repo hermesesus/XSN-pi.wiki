@@ -261,12 +261,12 @@ Again, your output will likely differ from the above, but the important thing to
 * If you don’t want to compile, feel free to ​download my binaries​:
 ```
 pi64 ~ # ​exit
-demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN/releases/download/v1.0.17/xsn-1.0.17-gentoo-on-rpi3-64bit.tar.gz
+demouser@pi64 ~ $ ​wget https://github.com/hermesesus/XSN-pi/releases/download/v1.0.17/xsn-1.0.17-gentoo-on-rpi3-64bit.tar.gz
 demouser@pi64 ~ $ ​tar xzvf xsn-1.0.17-gentoo-on-rpi3-64bit.tar.gz
 ```
-then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#gui-or-headless]] chapter.
+then ​skip to the [[GUI or HEADLESS|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Gentoo-for-RPi#gui-or-headless]] chapter.
  
-* If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
+* If you want to compile the wallet yourself, go to the [[Compiling Wallet|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Gentoo-for-RPi#compiling-wallet]] chapter.
 > **Caution: Compiling the wallet may take several hours!**
 
 ## Compiling Wallet 
@@ -299,7 +299,7 @@ demouser@pi64 ~/XSN $ ​./autogen.sh
 ```
  
 C++ compilers are memory-hungry. It is recommended to have at least 1.5 GB of memory available when compiling XSN Core.  
-As the Raspberry Pi 3 has only 1 GB of memory, I **highly recommend** you to use an [[USB flash drive as Swap device|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-flash-drive-as-swap-device-recommended-if-compiling]].
+As the Raspberry Pi 3 has only 1 GB of memory, I **highly recommend** you to use an [[USB flash drive as Swap device|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Gentoo-for-RPi#improve-swap-perfomance-with-usb-flash-drive-as-swap-device-recommended-if-compiling]].
 ```
 demouser@pi64 ~/XSN $ ​./configure --disable-tests --disable-bench
 ```
@@ -331,8 +331,8 @@ demouser@pi64 ~ $​ cp ~/XSN/src/qt/xsn-qt ~/xsn-1.0.17/bin/
 
 ## GUI or HEADLESS?
 According to your needs, choose between using:
-* [[GUI wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-gui-wallet]]
-* [[HEADLESS wallet|https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-headless-wallet]]
+* [[GUI wallet|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-gui-wallet]]
+* [[HEADLESS wallet|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Gentoo-for-RPi#configure-and-start-headless-wallet]]
 
 ## Configure and Start GUI Wallet
 * If you want the GUI wallet, do as follows:
@@ -411,4 +411,4 @@ demouser@pi64 ~ $ ​~/.xsncore/xsn-cli mnsync status
 You should get "AssetID": 999.
 
 **Congratulations! Your Raspberry Pi 3 runs a headless XSN wallet!**  
-**You can now [set up your Raspberry Pi 3 to be your own TPoS merchant](https://github.com/hermesesus/XSN/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
+**You can now [set up your Raspberry Pi 3 to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
