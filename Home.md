@@ -16,9 +16,9 @@ On both **Gentoo** and **Xubuntu** distributions, we managed to compile the **he
 **According to your preferences, choose the guide that suits you:**
 
 ## Guides
-### **[Running XSN wallet on 64-bit Gentoo for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Gentoo-for-RPi)**
-### **[Running XSN wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/XSN-wallet-on-Xubuntu-for-RPi)**
-### **[Be your own TPoS merchant using your Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
+### **[Running XSN wallet on 64-bit Gentoo for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Gentoo-for-RPi)**
+### **[Running XSN wallet on 64-bit Xubuntu for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Xubuntu-for-RPi)**
+### **[Be your own TPoS merchant using your Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
 
 ## Thanks
 I would like to thank
