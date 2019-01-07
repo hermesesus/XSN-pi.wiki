@@ -20,10 +20,10 @@ To write your image with Etcher:
 * Select the SD card you wish to write your image to.
 * Review your selections and click 'Flash!' to begin writing data to the SD card.
 
-## Enable Secure Shell (only if you want to login remotely using SSH)
+### Enable Secure Shell (only if you want to login remotely using SSH)
 After writing the image to the Micro SD card, create an empty file called “ssh” (without extension) in the main directory of the card. This causes the Secure Shell (ssh) to be enabled from the start and we will be able to login remotely.
 
-## Pre-configure Wi-Fi
+### Pre-configure Wi-Fi
 
 I would not recommend it, but you can run your Raspberry Pi with a wireless network connection. To avoid using a network cable for the initial setup, you can pre-configure the wireless settings:
 * Create a file `wpa_supplicant.conf` on the microSD card with the following content. Note that the network name (ssid) and password need to be in double-quotes (like psk="password")
