@@ -47,7 +47,7 @@ network={
 * Apply power.
 
 ## Configuring Raspbian
-### Change passwords
+### Change password
 * If you use the Desktop version, when you first start, Raspbian will display a window asking you to change your password .
 * If you use the Lite version, enter the following command:
 ```
