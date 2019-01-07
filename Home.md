@@ -4,7 +4,7 @@ Welcome to the `XSN on Raspberry Pi 3 B/B+` wiki!
 Several Stakenet (XSN) users asked on Discord for a tutorial on how to set up the XSN wallet on a Raspberry Pi.  
 
 ## Guides
-### **[Running XSN wallet on Raspbian for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspbian)**
+### **[Running XSN wallet on Raspbian](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspbian)**
 ### **[Be your own TPoS merchant using your Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
 
 ## Thanks
