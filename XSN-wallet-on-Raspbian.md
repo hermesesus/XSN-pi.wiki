@@ -150,6 +150,7 @@ According to your needs, choose between using:
 ### Configure and Start GUI Wallet
 * Download and unzip the bootstrap:
 ```
+cd
 wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
 ​mkdir ~/.xsncore/
 unzip bootstrap.dat.zip -d ~/.xsncore
@@ -166,6 +167,7 @@ Let your wallet sync (it may take some time).
 
 * If you want the Headless Wallet, do as follows:
 ```
+cd
 ​mkdir ~/.xsncore/
 nano ~/.xsncore/xsn.conf
 ```
@@ -189,6 +191,7 @@ To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
 
 * Download and unzip the bootstrap:
 ```
+cd
 ​wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
 ​unzip bootstrap.dat.zip -d ~/.xsncore
 ```
