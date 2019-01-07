@@ -1,4 +1,4 @@
-# Running XSN wallet on Raspbian for Raspberry Pi 3 B/B+
+# Running XSN wallet on Raspbian
 
 ## Prerequisites
 * A Raspberry Pi 3 Model B or B+
