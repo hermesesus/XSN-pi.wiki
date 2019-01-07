@@ -125,6 +125,7 @@ sudo ln -s /usr/local/db4.8/lib/* /usr/lib/
 ## Build XSNCore
 ### Download XSN Source Code
 ```
+cd
 git clone https://github.com/X9Developers/XSN.git
 ```
 ### Build
