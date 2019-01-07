@@ -64,7 +64,7 @@ tposcontract list
 
 * Execute these commands:
 ```
-~/.xsncore/xsn-cli stop
+xsn-cli stop
 nano ~/.xsncore/merchantnode.conf
 ```
 * Input the following line:
@@ -116,19 +116,19 @@ To save your modifications, press `​ctrl+x​`, followed by ​`y​`, then `�
 
 ## 7. Restart your Raspberry Pi XSN wallet:
 ```
-~/.xsncore/xsnd
+xsnd
 ```
 * Let your wallet sync. 
 
 * Check if the wallet is synced:
 ```
-~/.xsncore/xsn-cli getblockchaininfo
+xsn-cli getblockchaininfo
 ```
 `Blocks` have to equal `Headers`.
 
 * Check “AssetID”:
 ```
-~/.xsncore/xsn-cli mnsync status
+xsn-cli mnsync status
 ```
 You need to get `“AssetID”: 999`.
 
@@ -136,9 +136,9 @@ You need to get `“AssetID”: 999`.
 
 * Once the wallet is synced, input the following command:
 ```
-~/.xsncore/xsn-cli merchantnode start-alias “alias”
+xsn-cli merchantnode start-alias “alias”
 ```
-> e.g. `~/.xsncore/xsn-cli merchantnode start-alias​ ​tpos1`
+> e.g. `xsn-cli merchantnode start-alias​ ​tpos1`
 * `“alias”` ​has been defined in step 5.
 * The output should be: `​“result”: “successful”`
 
@@ -146,7 +146,7 @@ You need to get `“AssetID”: 999`.
 
 * Execute the following command:
 ```
-~/.xsncore/xsn-cli merchantnode list-conf
+xsn-cli merchantnode list-conf
 ```
 * The output should be: ​`“status”: “PRE_ENABLED”`
 * You have to wait for your contract to get ​`“status”: “ENABLED”​`; it usually takes 15-30 minutes.
@@ -155,7 +155,7 @@ You need to get `“AssetID”: 999`.
 
 * As soon as your contract gets `​“ENABLED”`​, input the following command:
 ```
-~/.xsncore/xsn-cli setgenerate true 1 true “txid”
+xsn-cli setgenerate true 1 true “txid”
 ```
 * `“txid”`​ was obtained in step 4.
 * With this command, the merchantnode starts staking.
@@ -164,7 +164,7 @@ You need to get `“AssetID”: 999`.
 
 * Execute the following command:
 ```
-~/.xsncore/xsn-cli getstakingstatus
+xsn-cli getstakingstatus
 ```
 * You should get the following output:
 ```
