@@ -151,7 +151,7 @@ According to your needs, choose between using:
 ### Configure and Start GUI Wallet
 * Download and unzip the bootstrap:
 ```
-cd 
+cd
 wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
 mkdir ~/.xsncore/
 unzip bootstrap.dat.zip -d ~/.xsncore
