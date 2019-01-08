@@ -139,7 +139,7 @@ Once done, enter:
 ```
 make
 ```
-Compiling may a couple of hours. Once finished, do:
+Compiling may take a couple of hours. Once finished, do:
 ```
 sudo make install
 ```
