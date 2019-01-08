@@ -102,6 +102,7 @@ sudo apt install fail2ban
 ### Build and install BerkeleyDB 4.8
 * Open a Terminal Window and enter:
 ```
+cd
 wget 'http://download.oracle.com/berkeley-db/db-4.8.30.NC.tar.gz'
 tar -xzvf db-4.8.30.NC.tar.gz
 cd ~/db-4.8.30.NC/build_unix
