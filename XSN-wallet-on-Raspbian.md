@@ -151,9 +151,9 @@ According to your needs, choose between using:
 ### Configure and Start GUI Wallet
 * Download and unzip the bootstrap:
 ```
-cd
+cd 
 wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
-​mkdir ~/.xsncore/
+mkdir ~/.xsncore/
 unzip bootstrap.dat.zip -d ~/.xsncore
 ```
 * Run your GUI wallet:
@@ -169,7 +169,7 @@ Let your wallet sync (it may take some time).
 * If you want the Headless Wallet, do as follows:
 ```
 cd
-​mkdir ~/.xsncore/
+mkdir ~/.xsncore/
 nano ~/.xsncore/xsn.conf
 ```
 * Enter the following lines:
