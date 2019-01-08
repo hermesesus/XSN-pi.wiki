@@ -194,7 +194,7 @@ To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
 ```
 cd
 wget https://github.com/X9Developers/XSN/releases/download/v1.0.13/bootstrap.dat.zip
-​unzip bootstrap.dat.zip -d ~/.xsncore
+unzip bootstrap.dat.zip -d ~/.xsncore
 ```
 * Run your headless wallet:
 ```
