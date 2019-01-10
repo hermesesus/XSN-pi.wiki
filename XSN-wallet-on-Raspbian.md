@@ -21,12 +21,12 @@ To write your image with Etcher:
 * Review your selections and click 'Flash!' to begin writing data to the SD card.
 
 ### Enable Secure Shell (only if you want to login remotely using SSH)
-After writing the image to the Micro SD card, create an empty file called “ssh” (without extension) in the main directory of the card. This causes the Secure Shell (ssh) to be enabled from the start and we will be able to login remotely.
+After writing the image to the micro SD card, create an empty file called “ssh” (without extension) in the main directory of the card (BOOT partition). This causes the Secure Shell (ssh) to be enabled from the start and we will be able to login remotely.
 
 ### Pre-configure Wi-Fi
 
 I would not recommend it, but you can run your Raspberry Pi with a wireless network connection. To avoid using a network cable for the initial setup, you can pre-configure the wireless settings:
-* Create a file `wpa_supplicant.conf` on the microSD card with the following content. Note that the network name (ssid) and password need to be in double-quotes (like psk="password")
+* Create a file `wpa_supplicant.conf` on the microSD card (BOOT partition) with the following content. Note that the network name (ssid) and password need to be in double-quotes (like psk="password")
 ```
 country=[COUNTRY_CODE]
 ctrl_interface=/var/run/wpa_supplicant GROUP=netdev
@@ -48,6 +48,7 @@ network={
 
 ## Configuring Raspbian
 ### Change password
+* The default user is `pi`, and the password is `raspberry`.
 * If you use the Desktop version, when you first start, Raspbian will display a window asking you to change your password.
 * If you use the Lite version, enter the following command:
 ```
