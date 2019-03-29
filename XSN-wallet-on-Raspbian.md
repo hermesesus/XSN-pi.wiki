@@ -60,14 +60,15 @@ and select `Change User Password`.
 ```
 sudo nano /etc/sudoers.d/010_pi-nopasswd
 ```
-There's only one line:
+* There's only one line:
 ```
 pi ALL=(ALL) NOPASSWD: ALL
 ```
-Change it to:
+* Change it to:
 ```
 pi ALL=(ALL) PASSWD: ALL
 ```
+* To save your modifications, press ​`ctrl+x​`, followed by ​`y`​, then ​`Enter`​.
 
 ### Update Raspbian
 Open a Terminal Window and enter:
