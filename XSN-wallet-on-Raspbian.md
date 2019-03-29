@@ -56,6 +56,19 @@ sudo raspi-config
 ```
 and select `Change User Password`.
 
+## Set up the default pi account in such a way that it always request password when using sudo
+```
+sudo nano /etc/sudoers.d/010_pi-nopasswd
+```
+There's only one line:
+```
+pi ALL=(ALL) NOPASSWD: ALL
+```
+Change it to:
+```
+pi ALL=(ALL) PASSWD: ALL
+```
+
 ### Update Raspbian
 Open a Terminal Window and enter:
 ```
