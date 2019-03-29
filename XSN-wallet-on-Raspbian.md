@@ -133,7 +133,6 @@ git clone https://github.com/X9Developers/XSN.git
 ### Build
 ```
 cd ~/XSN/
-git checkout 1afef14
 ./autogen.sh
 ./configure --disable-tests --disable-bench
 ```
