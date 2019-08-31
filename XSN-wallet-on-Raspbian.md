@@ -158,10 +158,10 @@ Compiling may take a couple of hours. Once finished, do:
 ```
 sudo make install
 ```
-## GUI or HEADLESS?
+## GUI or CLI?
 According to your needs, choose between using:
-* [[GUI wallet|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspbian#configure-and-start-gui-wallet]]
-* [[HEADLESS wallet|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspbian#configure-and-start-headless-wallet]]
+* [[Graphical User Interface (GUI)|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspbian#configure-and-start-gui-wallet]]
+* [[Command-Line Interface (CLI)|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspbian#configure-and-start-cli-wallet]]
 
 ### Configure and Start GUI Wallet
 * Download and unzip the bootstrap:
@@ -179,9 +179,9 @@ Let your wallet sync (it may take some time).
 
 **Congratulations! Your Raspberry Pi 3 runs a GUI XSN wallet!**
 
-### Configure and Start HEADLESS Wallet
+### Configure and Start CLI Wallet
 
-* If you want the Headless Wallet, do as follows:
+* If you want the CLI Wallet, do as follows:
 ```
 cd
 mkdir ~/.xsncore/
@@ -211,7 +211,7 @@ cd
 wget https://github.com/X9Developers/XSN/releases/download/1.0.18/bootstrap.zip
 unzip bootstrap.zip -d ~/.xsncore
 ```
-* Run your headless wallet:
+* Run your CLI wallet:
 ```
 xsnd
 ```
@@ -229,5 +229,5 @@ xsn-cli mnsync status
 ```
 You should get "AssetID": 999.
 
-**Congratulations! Your Raspberry Pi 3 runs a headless XSN wallet!**  
+**Congratulations! Your Raspberry Pi 3 runs a CLI XSN wallet!**  
 **You can now [set up your Raspberry Pi 3 to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
