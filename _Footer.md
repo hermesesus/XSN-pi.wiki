@@ -1,5 +1,4 @@
-### For any question, remark or suggestion, please contact me `Hermes#0624` on Stakenet's Discord:
-https://discord.gg/cyF5yCA
+### For any question, remark or suggestion, please contact me `Hermes#0624` on [Stakenet's Discord](https://discord.gg/cyF5yCA)
 
 ***
 
