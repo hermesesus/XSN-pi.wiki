@@ -225,7 +225,7 @@ You should get "AssetID": 999.
 
 **Congratulations! Your Raspberry Pi runs a CLI XSN wallet!**  
 
-**You can now**
+**You can now:**
 
 **[Set up your Raspberry Pi to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
 
