@@ -224,4 +224,6 @@ xsn-cli mnsync status
 You should get "AssetID": 999.
 
 **Congratulations! Your Raspberry Pi runs a CLI XSN wallet!**  
-**You can now [set up your Raspberry Pi to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
+**You can now**
+**[Set up your Raspberry Pi to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!**
+**[Run a Masternode on your Raspberry Pi](https://github.com/hermesesus/XSN-pi/wiki/XSN-Masternode-on-RPi)!**
