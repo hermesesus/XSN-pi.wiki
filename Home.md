@@ -5,7 +5,7 @@ Several Stakenet (XSN) users asked on Discord for a tutorial on how to set up th
 
 ## Guides
 ### **[Running XSN wallet on Raspberry Pi OS](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspberry-Pi-OS)**
-### **[Be your own TPoS merchant using your Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
+### **[Be your own TPoS merchant using your Raspberry Pi](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)**
 
 ## Thanks
 I would like to thank **Lee Nux** (XSN team member) for his help and for his advice.
