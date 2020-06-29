@@ -155,7 +155,7 @@ According to your needs, choose between using:
 * [[Graphical User Interface (GUI)|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspberry-Pi-OS#configure-and-start-gui-wallet]]
 * [[Command-Line Interface (CLI)|https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspberry-Pi-OS#configure-and-start-cli-wallet]]
 
-**If you're going to use your Raspberry Pi to run a merchant node (TPoS) or a masternode, choose CLI.**
+**If you're going to use your Raspberry Pi to run a merchantnode (TPoS) or a masternode, choose CLI.**
 
 ### Configure and Start GUI Wallet
 * Download and unzip the bootstrap:
