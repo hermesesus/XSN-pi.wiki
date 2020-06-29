@@ -189,7 +189,7 @@ rpcallowip=127.0.0.1
 listen=1
 server=1
 daemon=1
-maxconnections=24
+maxconnections=256
 shrinkdebugfile=1
 logtimestamps=1
 ```
