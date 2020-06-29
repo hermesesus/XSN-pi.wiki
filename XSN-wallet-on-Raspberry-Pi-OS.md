@@ -159,9 +159,9 @@ According to your needs, choose between using:
 * Download and unzip the bootstrap:
 ```
 cd
-wget https://github.com/X9Developers/XSN/releases/download/1.0.18/bootstrap.zip
+wget https://github.com/X9Developers/XSN/releases/download/v1.0.21/bootstrap.2.zip
 mkdir ~/.xsncore/
-unzip bootstrap.zip -d ~/.xsncore
+unzip bootstrap.2.zip -d ~/.xsncore
 ```
 * Run your GUI wallet:
 ```
@@ -200,8 +200,8 @@ To save your modifications, press `ctrl+x`, followed by `y`, then `Enter`
 * Download and unzip the bootstrap:
 ```
 cd
-wget https://github.com/X9Developers/XSN/releases/download/1.0.18/bootstrap.zip
-unzip bootstrap.zip -d ~/.xsncore
+wget https://github.com/X9Developers/XSN/releases/download/v1.0.21/bootstrap.2.zip
+unzip bootstrap.2.zip -d ~/.xsncore
 ```
 * Run your CLI wallet:
 ```
