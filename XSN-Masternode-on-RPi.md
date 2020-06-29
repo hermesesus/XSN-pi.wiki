@@ -55,6 +55,10 @@ masternode outputs
 
 * Close the XSN Core Wallet on your PC.
 * Go to your 'XSNCore' folder on your PC.
+> **Note**: The path of the XSNCore data directory depends on the OS you're using:
+>  * Windows: `%APPDATA%\XSNCore\`
+>  * Mac OS: `~/Library/Application Support/XSNCore/`
+>  * Linux: `~/.xsncore`
 * Create/Edit the 'masternode.conf' file in the 'XSNCore' folder.
 * Input the following:
 ```
