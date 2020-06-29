@@ -5,8 +5,8 @@
 
 
 # Prerequisites
-* Latest XSN wallet installed on your Raspberry Pi (Raspberry Pi 3 B/B+ or more recent).
-* Latest XSN wallet installed on your PC.
+* Latest XSN Core wallet installed on your Raspberry Pi (Raspberry Pi 3 B/B+ or more recent).
+* Latest XSN Core wallet installed on your PC.
 * A static external (public) IPv4 address.
 * A well configured router with port 62583 forwarded to your Raspberry Pi local IP address (usually an address like this: 192.168.X.X).
 
@@ -21,7 +21,7 @@
 ```
 getnewaddress [alias] legacy
 ```
-> e.g. `getnewaddress tpos legacy`
+> e.g. `getnewaddress tpos1 legacy`
 
 * The output will be called `[merchant address]`.
 * Copy the `[merchant address]` you have just generated and paste it into a local document (such as Notepad).
@@ -45,7 +45,7 @@ dumpprivkey [merchant address] [authorization code]
 * Open the TPoS tab.
 * In the ​**Merchant Address​ box**, paste the `[merchant address]` you have generated from step 1.
 * In the ​**Amount ​box**, enter the amount of XSN coins you would like to stake.  
-Remember you need to have 1 extra XSN in your wallet. For instance, you hold 10,001 XSN, you input 10,000 XSN as the stake amount.
+Remember you need to have 1 extra XSN in your wallet. For instance, you hold 10 001 XSN, you input 10 000 XSN as the stake amount.
 * In the **​Commission ​box**, input the lowest commission possible (1%) because you are your own merchant.
 * Click on ​Stake​.  
 You have just created your TPoS contract.
@@ -71,7 +71,7 @@ nano ~/.xsncore/merchantnode.conf
 ```
 [alias] [merchantnode IP]:62583 [merchant address privkey] [txid]
 ```
-> e.g. `tpos1 172.217.18.228:62583 XXXXXXXXXX XXXXXXXXXX`
+> e.g. `tpos1 172.217.18.228:62583 XXXXXXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXXXXXX`
 
   * `[alias]`​ is the name of your merchant node (it can be any name you want, e.g. `tpos1`).
   * `[merchantnode IP]`​ is the external (public) IP address of your Raspberry Pi.  
@@ -95,7 +95,7 @@ merchantnodeprivkey=[merchant address privkey]
 externalip=XXX.XXX.XXX.XXX:62583
 ```
   * `[merchant address privkey]`​ was generated in step 2.
-  * `[​externalip]​` is the same as ​`[merchantnode IP]` ​from step 5.
+  * `[merchantnode IP]`​ is the external (public) IP address of your Raspberry Pi (the same as in step 5).
 
 * The 'xsn.conf' file should look like this now:
 ```
@@ -105,7 +105,7 @@ rpcallowip=127.0.0.1
 listen=1
 server=1
 daemon=1
-maxconnections=24
+maxconnections=256
 shrinkdebugfile=1
 logtimestamps=1
 merchantnode=1
