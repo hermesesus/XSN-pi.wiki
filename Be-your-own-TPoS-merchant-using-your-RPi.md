@@ -1,11 +1,11 @@
-# Be your own TPoS merchant using your Raspberry Pi 3 B/B+
+# Be your own TPoS merchant using your Raspberry Pi
 
-> **I am assuming that you have successfully set up the XSN CLI wallet on your Raspberry Pi 3, following my guide (Follow the CLI wallet chapter):**
-> * [Running XSN wallet on Raspbian for Raspberry Pi 3 B/B+](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspberry-Pi-OS#configure-and-start-cli-wallet)
+> **I am assuming that you have successfully set up the XSN CLI wallet on your Raspberry Pi, following my guide (Follow the CLI wallet chapter):**
+> * [Running XSN wallet on Raspberry Pi OS](https://github.com/hermesesus/XSN-pi/wiki/XSN-wallet-on-Raspberry-Pi-OS#configure-and-start-cli-wallet)
 
 
 # Prerequisites
-* Latest XSN wallet installed on your Raspberry Pi 3.
+* Latest XSN wallet installed on your Raspberry Pi (Raspberry Pi 3 B/B+ or more recent).
 * Latest XSN wallet installed on your PC.
 * A static external (public) IPv4 address.
 * A well configured router with port 62583 forwarded to your Raspberry Pi local IP address (usually an address like this: 192.168.X.X).
