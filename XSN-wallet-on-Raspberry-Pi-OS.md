@@ -169,7 +169,7 @@ xsn-qt
 ```
 Let your wallet sync (it may take some time).
 
-**Congratulations! Your Raspberry Pi 3 runs a GUI XSN wallet!**
+**Congratulations! Your Raspberry Pi runs a GUI XSN wallet!**
 
 ### Configure and Start CLI Wallet
 
@@ -221,5 +221,5 @@ xsn-cli mnsync status
 ```
 You should get "AssetID": 999.
 
-**Congratulations! Your Raspberry Pi 3 runs a CLI XSN wallet!**  
-**You can now [set up your Raspberry Pi 3 to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
+**Congratulations! Your Raspberry Pi runs a CLI XSN wallet!**  
+**You can now [set up your Raspberry Pi to be your own TPoS merchant](https://github.com/hermesesus/XSN-pi/wiki/Be-your-own-TPoS-merchant-using-your-RPi)!** 
