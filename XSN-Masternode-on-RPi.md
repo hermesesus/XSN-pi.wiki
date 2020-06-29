@@ -131,7 +131,7 @@ xsn-cli mnsync status
 You need to get `“AssetID”: 999`.
 
 # On your PC
-## 9. Start the masternode (on your PC)
+## 9. Start the Masternode (on your PC)
 
 > **Note**: Make sure that both XSN Core wallets on your Raspberry Pi **and** your PC are fully synchronized before proceeding with the following.
 
