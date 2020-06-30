@@ -92,7 +92,7 @@ nano ~/.xsncore/xsn.conf
 ```
 merchantnode=1
 merchantnodeprivkey=[merchant address privkey]
-externalip=XXX.XXX.XXX.XXX:62583
+externalip=[merchantnode IP]:62583
 ```
   * `[merchant address privkey]`​ was generated in step 2.
   * `[merchantnode IP]`​ is the external (public) IP address of your Raspberry Pi (the same as in step 5).
